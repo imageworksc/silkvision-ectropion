@@ -838,8 +838,7 @@
 }
 
 /* Watery and dry: the two reasons, each a title and a sentence beside its
-   plum mark, a hairline between them. Sits where the treatment options
-   keep their list, in the same two-column frame. */
+   plum mark, a hairline between them. */
 .duo { display: grid; }
 .duo li {
   display: flex;
@@ -853,6 +852,13 @@
 .duo__text { display: grid; gap: var(--s-2); }
 .duo h3 { font-size: var(--t-lead); color: var(--heading); }
 #sv-main .duo p { color: var(--text-soft); }
+/* Under the description, from 48rem: the two reasons side by side, one
+   hairline between them instead of over the second. */
+@media (min-width: 48rem) {
+  .duo.duo--row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); }
+  .duo.duo--row li { padding-block: 0; }
+  .duo.duo--row li + li { padding-inline-start: var(--s-8); border-block-start: 0; border-inline-start: 1px solid var(--hairline); }
+}
 
 /* Prompt care without a list of signs: one column, the paragraph a little
    wider since nothing sits beside it. */
