@@ -27,6 +27,10 @@ call bar and every section pattern. Added for this page, at the end of
 - `.offices`, the two offices in the locations section,
 - `.compare--second`, the comparison with the plum column on ectropion.
 
+The hero photograph (`hero-face-1800.jpg`, and `hero-face-3000.jpg` from
+1920 wide) also comes from silkvision.net, so it differs from the entropion
+page's eye close-up.
+
 The three section photographs come from silkvision.net and differ from the
 entropion page's: `eyelid-exam.jpg` (evaluation), `surgical-team.jpg`
 (Dr. Silk and his team in the surgical suite) and `consultation-desk.jpg`
@@ -66,7 +70,7 @@ conflicts.
 
 - [ ] Add the page to the menu: Procedures & Services → Eyelid Conditions →
       Ectropion Treatment, beside Entropion Treatment.
-- [ ] Upload the section photos to Cloudinary (`dsjbq35es`) and swap the
+- [ ] Upload the hero and section photos to Cloudinary (`dsjbq35es`) and swap the
       local `images/*` paths, including `og:image`.
 - [ ] Confirm the practice is happy to show the team photograph here.
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` at go-live.
