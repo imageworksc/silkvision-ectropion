@@ -873,15 +873,46 @@
   .urgent__list .urgent__signs { grid-area: auto; padding-inline-start: 0; border-inline-start: 0; }
 }
 
-/* The two offices side by side, each beside the office mark. */
-.offices { display: grid; gap: var(--s-6); }
-@media (min-width: 48rem) {
-  .offices { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: var(--s-10); }
-  .offices li + li { padding-inline-start: var(--s-10); border-inline-start: 1px solid var(--hairline); }
+/* Locations: the two offices as white cards on the tint band, stacked,
+   each led by the office mark in a plum disc. The address is the link to
+   Maps, so it reads as text until hovered. */
+.offices { display: grid; gap: var(--s-4); }
+.office-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
 }
-.offices li { display: flex; align-items: flex-start; gap: var(--s-4); }
-.offices h3 { font-size: var(--t-body); color: var(--heading); margin-block-end: var(--s-2); }
-#sv-main .offices p { color: var(--text-soft); }
+.office-card__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 5.2rem;
+  block-size: 5.2rem;
+  border-radius: var(--r-pill);
+  background: var(--fill-action);
+  color: var(--white);
+}
+.office-card__mark .ico { inline-size: 2.4rem; block-size: 2.4rem; }
+.office-card__text { display: grid; gap: var(--s-1); }
+.office-card h3 { font-size: var(--t-lead); color: var(--heading); }
+#sv-main .office-card p { color: var(--text-soft); }
+#sv-main .office-card a { color: inherit; text-decoration: none; }
+#sv-main .office-card a:hover { color: var(--plum-600); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: the intro column dissolves so the calls can follow the cards. */
+@media (max-width: 59.99rem) {
+  .locations__intro { display: contents; }
+  .locations__calls { order: 1; }
+}
+/* Phones: the two calls full width, as in the hero and the closing. */
+@media (max-width: 47.99rem) {
+  .locations__calls { flex-direction: column; align-items: stretch; inline-size: 100%; }
+  .locations__calls .btn { inline-size: 100%; }
+}
 
 /* The comparison with this page's condition in the second answer column:
    the plum bar and plum column move there, the navy to the first. */

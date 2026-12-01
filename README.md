@@ -24,7 +24,7 @@ call bar and every section pattern. Added for this page, at the end of
 - `.signs--six`, the symptoms list in two columns of three,
 - `.duo`, the two reasons in "Why Ectropion Causes Watery Eyes and Dry Eyes",
 - `.urgent__list`, the prompt-care signs with their lead-in line,
-- `.offices`, the two offices in the locations section,
+- `.offices` / `.office-card`, the two offices in the locations section,
 - `.compare--second`, the comparison with the plum column on ectropion.
 
 The hero photograph (`hero-face-1800.jpg`, and `hero-face-3000.jpg` from

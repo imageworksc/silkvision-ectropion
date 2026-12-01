@@ -101,15 +101,15 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=90">
-<link rel="stylesheet" href="css/tokens.css?v=90">
-<link rel="stylesheet" href="css/base.css?v=90">
-<link rel="stylesheet" href="css/components.css?v=90">
-<link rel="stylesheet" href="css/sections.css?v=90">
-<link rel="stylesheet" href="css/type.css?v=90">
-<link rel="stylesheet" href="css/motion.css?v=90">
+<link rel="stylesheet" href="css/fonts.css?v=91">
+<link rel="stylesheet" href="css/tokens.css?v=91">
+<link rel="stylesheet" href="css/base.css?v=91">
+<link rel="stylesheet" href="css/components.css?v=91">
+<link rel="stylesheet" href="css/sections.css?v=91">
+<link rel="stylesheet" href="css/type.css?v=91">
+<link rel="stylesheet" href="css/motion.css?v=91">
 
-<script src="js/main.js?v=90" defer></script>
+<script src="js/main.js?v=91" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -557,36 +557,40 @@
     </div>
   </section>
 
-  <!-- ===== LOCATIONS — the two offices side by side, each beside its mark,
-       then the call ======================================================= -->
+  <!-- ===== LOCATIONS — the title, the line and the calls on one side; the
+       two offices on the other, each a white card on the tint band with
+       the office mark in a plum disc and its address opening in Maps.
+       Phones: the title, the offices, then the calls ==================== -->
   <section class="band band--tint band--slim" aria-labelledby="offices-title">
-    <div class="wrap stack stack--loose">
-      <div class="stack head" data-reveal>
-        <h2 id="offices-title">Ectropion Treatment in Annandale and Manassas</h2>
-        <p class="lead lead--wide">Silk Vision &amp; Surgical Center serves patients seeking ectropion repair throughout Northern Virginia, including Fairfax and surrounding communities.</p>
+    <div class="wrap split split--middle split--wide-gutter locations">
+      <div class="stack stack--loose locations__intro" data-reveal>
+        <div class="stack head">
+          <h2 id="offices-title">Ectropion Treatment in Annandale and Manassas</h2>
+          <p class="lead lead--wide">Silk Vision &amp; Surgical Center serves patients seeking ectropion repair throughout Northern Virginia, including Fairfax and surrounding communities.</p>
+        </div>
+        <div class="cluster locations__calls">
+          <a class="btn btn--solid" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Request an Appointment
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="tel:+17038769700">
+            <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(703)&nbsp;876-9700</a>
+        </div>
       </div>
-      <ul class="offices full" data-reveal>
-        <li>
-          <svg class="ico signs__ico" aria-hidden="true"><use href="#i-office"/></svg>
-          <div>
+      <ul class="offices" data-reveal>
+        <li class="office-card">
+          <span class="office-card__mark" aria-hidden="true"><svg class="ico"><use href="#i-office"/></svg></span>
+          <div class="office-card__text">
             <h3>Annandale Office</h3>
-            <p>3301 Woodburn Rd, Suite 308<br>Annandale, VA 22003</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3301%20Woodburn%20Rd%2C%20Suite%20308%2C%20Annandale%2C%20VA%2022003" target="_blank" rel="noopener" aria-label="3301 Woodburn Rd, Suite 308, Annandale, VA 22003, in Google Maps">3301 Woodburn Rd, Suite 308<br>Annandale, VA 22003</a></p>
           </div>
         </li>
-        <li>
-          <svg class="ico signs__ico" aria-hidden="true"><use href="#i-office"/></svg>
-          <div>
+        <li class="office-card">
+          <span class="office-card__mark" aria-hidden="true"><svg class="ico"><use href="#i-office"/></svg></span>
+          <div class="office-card__text">
             <h3>Manassas Office</h3>
-            <p>8405 Dorsey Circle, Suite 101<br>Manassas, VA 20110</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=8405%20Dorsey%20Circle%2C%20Suite%20101%2C%20Manassas%2C%20VA%2020110" target="_blank" rel="noopener" aria-label="8405 Dorsey Circle, Suite 101, Manassas, VA 20110, in Google Maps">8405 Dorsey Circle, Suite 101<br>Manassas, VA 20110</a></p>
           </div>
         </li>
       </ul>
-      <div class="cluster" data-reveal>
-        <a class="btn btn--solid" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Request an Appointment
-          <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="tel:+17038769700">
-          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(703)&nbsp;876-9700</a>
-      </div>
     </div>
   </section>
 
