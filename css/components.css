@@ -886,7 +886,8 @@
 
 /* Two section photographs run landscape (4:3) on this page: the surgical
    suite, a group photograph a portrait crop would cut, and the eye
-   close-up from the entropion hero, which is 4:3 already. The suite is
+   close-up from the entropion hero, cropped 4:3 on Cloudinary around the
+   eye and lower lid so they sit in the middle. The suite is
    anchored on Dr. Silk and his team. */
 .frame--wide { aspect-ratio: 4 / 3; }
 .frame--team > img { object-position: 50% 60%; }
