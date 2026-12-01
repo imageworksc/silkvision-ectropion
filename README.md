@@ -38,8 +38,9 @@ surgical suite). What to expect uses the entropion page's hero photograph,
 the eye close-up, straight from Cloudinary. Both run landscape
 (`.frame--wide`, 4:3).
 
-`images/ectropion-diagram.webp` is the entropion diagram with the lower lid
-turned outward and the labels and title changed to match.
+`images/ectropion-diagram-v2.webp` is the entropion diagram with the lower
+lid turned outward, mirrored to face right, its labels on the right and the
+title changed to match. It sits left of the copy from 60rem.
 
 The JSON-LD is the brief's schema. The FAQ answers in it match the page word
 for word; keep them in step.

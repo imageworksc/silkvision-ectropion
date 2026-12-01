@@ -908,3 +908,10 @@
    toward the left edge so Dr. Silk shows whole. Phones keep the landscape crop
    from the mobile block above. */
 .frame--doctor > img { object-position: 10% 50%; }
+
+/* What is ectropion: the diagram is the entropion one turned to face
+   right, so from 60rem it takes the left column and the eye looks toward
+   the copy. Phones keep reading order: the copy, then the diagram. */
+@media (min-width: 60rem) {
+  .what-split .diagram-plain { order: -1; }
+}
