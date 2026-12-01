@@ -101,15 +101,15 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=92">
-<link rel="stylesheet" href="css/tokens.css?v=92">
-<link rel="stylesheet" href="css/base.css?v=92">
-<link rel="stylesheet" href="css/components.css?v=92">
-<link rel="stylesheet" href="css/sections.css?v=92">
-<link rel="stylesheet" href="css/type.css?v=92">
-<link rel="stylesheet" href="css/motion.css?v=92">
+<link rel="stylesheet" href="css/fonts.css?v=94">
+<link rel="stylesheet" href="css/tokens.css?v=94">
+<link rel="stylesheet" href="css/base.css?v=94">
+<link rel="stylesheet" href="css/components.css?v=94">
+<link rel="stylesheet" href="css/sections.css?v=94">
+<link rel="stylesheet" href="css/type.css?v=94">
+<link rel="stylesheet" href="css/motion.css?v=94">
 
-<script src="js/main.js?v=92" defer></script>
+<script src="js/main.js?v=94" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -468,28 +468,37 @@
     </div>
   </section>
 
-  <!-- ===== RECOVERY — one column ranged left: the title, the three
-       paragraphs, then the two buttons ===================================== -->
+  <!-- ===== RECOVERY — two columns: the title, what early recovery looks
+       like and the calls on one side; the aftercare and the risks on the
+       other, each beside its mark. Phones: the calls come last ========== -->
   <section class="band band--tint band--slim recovery" aria-labelledby="recovery-title">
-    <div class="wrap stack">
-      <div class="stack head" data-reveal>
-        <h2 id="recovery-title">Recovery After Ectropion Repair</h2>
-      </div>
-      <div class="stack" data-reveal>
-        <div class="prose">
-          <p class="first">Bruising, swelling and tenderness around the eyelid are common during early recovery. For many routine repairs, bruising and swelling improve within one to two weeks, although complete healing may take longer.</p>
-          <p>You will receive individualized instructions for incision care, medication, activity restrictions and follow-up visits.</p>
-          <p>Possible risks include bleeding, infection, changes in eyelid position and recurrence of the condition.</p>
+    <div class="wrap split split--middle split--wide-gutter recovery-split">
+      <div class="stack stack--loose recovery__intro" data-reveal>
+        <div class="stack head">
+          <h2 id="recovery-title">Recovery After Ectropion Repair</h2>
+          <p class="lead lead--wide">Bruising, swelling and tenderness around the eyelid are common during early recovery. For many routine repairs, <strong class="hl">bruising and swelling improve within one to two weeks</strong>, although complete healing may take longer.</p>
         </div>
-        <div class="recovery-links full">
-          <div class="cluster">
-            <a class="btn btn--solid" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Schedule an Evaluation
-              <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="#expect"><span class="lbl-full">See what to expect from surgery</span><span class="lbl-short">What to expect</span>
-              <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="cluster recovery__calls">
+          <a class="btn btn--solid" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Schedule an Evaluation
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#expect"><span class="lbl-full">See what to expect from surgery</span><span class="lbl-short">What to expect</span>
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <ul class="duo" data-reveal>
+        <li>
+          <span class="disc-mark" aria-hidden="true"><svg class="ico"><use href="#i-calendar"/></svg></span>
+          <div class="duo__text">
+            <p>You will receive individualized instructions for incision care, medication, activity restrictions and follow-up visits.</p>
           </div>
-        </div>
-      </div>
+        </li>
+        <li>
+          <span class="disc-mark" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <div class="duo__text">
+            <p>Possible risks include bleeding, infection, changes in eyelid position and recurrence of the condition.</p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 

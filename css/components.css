@@ -886,7 +886,8 @@
 .office-card:first-child { padding-block-start: 0; }
 .office-card:last-child { padding-block-end: 0; }
 .office-card + .office-card { border-block-start: 1px solid var(--hairline); }
-.office-card__mark {
+.office-card__mark,
+.disc-mark {
   flex: none;
   display: grid;
   place-items: center;
@@ -896,7 +897,8 @@
   background: var(--fill-action);
   color: var(--white);
 }
-.office-card__mark .ico { inline-size: 2.4rem; block-size: 2.4rem; }
+.office-card__mark .ico,
+.disc-mark .ico { inline-size: 2.4rem; block-size: 2.4rem; }
 .office-card__text { display: grid; gap: var(--s-1); }
 .office-card h3 { font-size: var(--t-lead); color: var(--heading); }
 #sv-main .office-card p { color: var(--text-soft); }
@@ -945,4 +947,12 @@
    the copy. Phones keep reading order: the copy, then the diagram. */
 @media (min-width: 60rem) {
   .what-split .diagram-plain { order: -1; }
+}
+
+/* Recovery: the duo list without titles, each sentence level with the
+   locations' plum disc; on phones the calls follow the list. */
+.recovery-split .duo li { align-items: center; gap: var(--s-5); }
+@media (max-width: 59.99rem) {
+  .recovery__intro { display: contents; }
+  .recovery__calls { order: 1; }
 }
