@@ -873,19 +873,19 @@
   .urgent__list .urgent__signs { grid-area: auto; padding-inline-start: 0; border-inline-start: 0; }
 }
 
-/* Locations: the two offices as white cards on the tint band, stacked,
-   each led by the office mark in a plum disc. The address is the link to
-   Maps, so it reads as text until hovered. */
-.offices { display: grid; gap: var(--s-4); }
+/* Locations: the two offices on the tint band itself, no card, stacked
+   with a hairline between, each led by the office mark in a plum disc.
+   The address is the link to Maps, so it reads as text until hovered. */
+.offices { display: grid; }
 .office-card {
   display: flex;
   align-items: center;
   gap: var(--s-5);
-  padding: var(--s-6);
-  border-radius: var(--r-lg);
-  background: var(--white);
-  box-shadow: var(--shadow-md);
+  padding-block: var(--s-6);
 }
+.office-card:first-child { padding-block-start: 0; }
+.office-card:last-child { padding-block-end: 0; }
+.office-card + .office-card { border-block-start: 1px solid var(--hairline); }
 .office-card__mark {
   flex: none;
   display: grid;
