@@ -23,7 +23,7 @@ call bar and every section pattern. Added for this page, at the end of
 - the hero tagline under the H1,
 - `.signs--six`, the symptoms list in two columns of three,
 - `.duo`, the two reasons in "Why Ectropion Causes Watery Eyes and Dry Eyes",
-- `.urgent--plain`, the prompt-care band without a list of signs,
+- `.urgent__list`, the prompt-care signs with their lead-in line,
 - `.offices`, the two offices in the locations section,
 - `.compare--second`, the comparison with the plum column on ectropion.
 

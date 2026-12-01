@@ -101,15 +101,15 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=88">
-<link rel="stylesheet" href="css/tokens.css?v=88">
-<link rel="stylesheet" href="css/base.css?v=88">
-<link rel="stylesheet" href="css/components.css?v=88">
-<link rel="stylesheet" href="css/sections.css?v=88">
-<link rel="stylesheet" href="css/type.css?v=88">
-<link rel="stylesheet" href="css/motion.css?v=88">
+<link rel="stylesheet" href="css/fonts.css?v=89">
+<link rel="stylesheet" href="css/tokens.css?v=89">
+<link rel="stylesheet" href="css/base.css?v=89">
+<link rel="stylesheet" href="css/components.css?v=89">
+<link rel="stylesheet" href="css/sections.css?v=89">
+<link rel="stylesheet" href="css/type.css?v=89">
+<link rel="stylesheet" href="css/motion.css?v=89">
 
-<script src="js/main.js?v=88" defer></script>
+<script src="js/main.js?v=89" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -303,18 +303,29 @@
     </div>
   </section>
 
-  <!-- ===== PROMPT CARE — the page's one plum band, slim: the mark and the
-       caution, why it matters and the call, ranged left ================= -->
+  <!-- ===== PROMPT CARE — the page's one plum band, slim, set like the
+       entropion page's: the mark and the caution, why it matters and the
+       call on the left; the signs on the right. The brief gives the signs
+       in one sentence; its lead-in heads the list, word for word ======= -->
   <section class="band band--slim band--plum" aria-labelledby="urgent-title">
     <div class="wrap">
-      <div class="urgent urgent--plain" data-reveal>
+      <div class="urgent" data-reveal>
         <div class="urgent__top">
           <svg class="ico bare" aria-hidden="true"><use href="#i-alert"/></svg>
           <h2 id="urgent-title">When to Seek Immediate Eye Care</h2>
         </div>
-        <p>Seek urgent eye care if you develop new or worsening eye pain, sudden changes in vision, significant light sensitivity or rapidly increasing redness. These symptoms can indicate <strong class="hl">a more serious problem involving the cornea</strong>.</p>
+        <p>These symptoms can indicate <strong class="hl">a more serious problem involving the cornea</strong>.</p>
         <a class="btn btn--solid btn--invert urgent__call" href="tel:+17038769700">
           <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(703)&nbsp;876-9700</a>
+        <div class="urgent__list">
+          <p class="urgent__intro" id="urgent-intro">Seek urgent eye care if you develop:</p>
+          <ul class="urgent__signs" aria-labelledby="urgent-intro">
+            <li>New or worsening eye pain</li>
+            <li>Sudden changes in vision</li>
+            <li>Significant light sensitivity</li>
+            <li>Rapidly increasing redness</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

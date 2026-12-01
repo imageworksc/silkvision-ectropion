@@ -860,12 +860,18 @@
   .duo.duo--row li + li { padding-inline-start: var(--s-8); border-block-start: 0; border-inline-start: 1px solid var(--hairline); }
 }
 
-/* Prompt care without a list of signs: one column, the paragraph a little
-   wider since nothing sits beside it. */
+/* Prompt care: the signs come with their lead-in, so the list and its
+   line share the right-hand column (and its hairline) as one block. */
+.urgent__list { display: grid; gap: var(--s-4); }
+#sv-main .urgent p.urgent__intro { color: var(--white); font-weight: 600; }
 @media (min-width: 64rem) {
-  .urgent.urgent--plain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "why" "call"; }
+  .urgent__list {
+    grid-area: signs;
+    padding-inline-start: var(--s-8);
+    border-inline-start: 1px solid var(--hairline-dark);
+  }
+  .urgent__list .urgent__signs { grid-area: auto; padding-inline-start: 0; border-inline-start: 0; }
 }
-#sv-main .urgent--plain > p { max-width: 62ch; }
 
 /* The two offices side by side, each beside the office mark. */
 .offices { display: grid; gap: var(--s-6); }
