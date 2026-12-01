@@ -97,12 +97,7 @@
      above only zeroes the transform on the hovered element itself.
 
      Audited by listing every `transform` under a `:hover` in the stylesheets
-     against this block: the logo and the button's arrow. */
-  .brand:hover img,
+     against this block: the button's arrow. The menu keeps its own
+     reduced-motion rule in menu.css. */
   .btn:hover .ico--arrow { transform: none; }
-
-  /* The nav underline is deliberately NOT here. It is a reveal, not travel:
-     scaling from 0 to 1 is how the mark appears at all, and the blanket
-     duration override above already makes it instant. Zeroing the transform
-     would leave it permanently drawn under every link. */
 }

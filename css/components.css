@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Components — buttons, icons, nav, table, progress, frames, FAQ, sticky bar,
+   Components — buttons, icons, table, progress, frames, FAQ, sticky bar,
    and the eyelid pages' own sets at the end
    ========================================================================== */
 
@@ -27,8 +27,8 @@
    10px is off the pill and still soft, and it is the radius the icon wells
    already use, so the two agree.
 
-   The pill radius is still right for a circle — the tick badge, the seal —
-   and for the nav underline's caps. It is not right for a rectangle.
+   The pill radius is still right for a circle — the tick badge, the seal,
+   the plum discs. It is not right for a rectangle.
    -------------------------------------------------------------------------- */
 
 .btn {
@@ -86,130 +86,6 @@
 /* The arrow slides on hover — the one micro-interaction every CTA shares. */
 .btn .ico--arrow { transition: transform var(--t-mid) var(--ease-spring); }
 .btn:hover .ico--arrow { transform: translateX(.48rem); }
-
-/* --------------------------------------------------------------------------
-   Header and navigation
-   -------------------------------------------------------------------------- */
-
-.topbar {
-  background: var(--ink-900);
-  color: var(--on-dark-soft);
-  font-size: var(--t-sm);
-}
-.topbar a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  min-block-size: var(--tap);
-  color: var(--on-dark-soft);
-  font-weight: 600;
-  transition: color var(--t-fast) var(--ease);
-}
-.topbar a:hover { color: var(--cyan-300); }
-@media (max-width: 47.99rem) { .topbar { display: none; } }
-
-.site-header {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 100;
-  background: rgb(255 255 255 / .86);
-  backdrop-filter: blur(14px);
-  border-block-end: 1px solid var(--hairline);
-  transition: box-shadow var(--t-mid) var(--ease),
-              background-color var(--t-mid) var(--ease);
-}
-.site-header[data-stuck="true"] { box-shadow: var(--shadow-md); background: rgb(255 255 255 / .96); }
-
-.site-header > .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-5);
-  padding-block: var(--s-4);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--tap);
-}
-.brand img { inline-size: 18.4rem; block-size: auto; transition: transform var(--t-mid) var(--ease); }
-.brand:hover img { transform: scale(1.03); }
-
-.nav { display: flex; align-items: center; gap: var(--s-5); }
-.nav a:not(.btn) {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--tap);
-  font-size: var(--t-sm);
-  font-weight: 600;
-  color: var(--heading);
-}
-/* The underline grows from the centre. */
-.nav a:not(.btn)::after {
-  content: '';
-  position: absolute;
-  inset-block-end: 1.2rem;
-  inset-inline: 0;
-  block-size: 2px;
-  border-radius: var(--r-pill);
-  background: var(--fill-accent);
-  transform: scaleX(0);
-  transition: transform var(--t-mid) var(--ease);
-}
-.nav a:not(.btn):hover::after { transform: scaleX(1); }
-
-.nav-toggle {
-  display: none;
-  align-items: center;
-  gap: var(--s-2);
-  min-block-size: var(--tap);
-  min-inline-size: var(--tap);
-  padding-inline: var(--s-4);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
-  background: transparent;
-  color: var(--heading);
-  font: inherit;
-  font-size: var(--t-sm);
-  font-weight: 700;
-  cursor: pointer;
-}
-.nav-toggle:hover { background: var(--pale-100); }
-
-/* The trigger shows which state it is in. One mark and one word at a time,
-   swapped off aria-expanded — so the attribute that already carried this for
-   a screen reader now drives the visible half too, and the two can never
-   disagree. */
-.nav-toggle .ico--close,
-.nav-toggle .nav-toggle__open { display: none; }
-.nav-toggle[aria-expanded="true"] .ico--menu,
-.nav-toggle[aria-expanded="true"] .nav-toggle__shut { display: none; }
-.nav-toggle[aria-expanded="true"] .ico--close,
-.nav-toggle[aria-expanded="true"] .nav-toggle__open { display: inline-flex; }
-
-@media (max-width: 61.99rem) {
-  .nav-toggle { display: inline-flex; }
-  .site-header { position: relative; }
-  .nav {
-    display: none;
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: var(--s-4) var(--gutter) var(--s-6);
-    background: var(--white);
-    border-block-end: 1px solid var(--hairline);
-    box-shadow: var(--shadow-lg);
-  }
-  .nav[data-open="true"] { display: flex; animation: drop var(--t-mid) var(--ease); }
-  .nav a:not(.btn) { border-block-end: 1px solid var(--hairline); }
-  .nav a:not(.btn)::after { inset-block-end: .8rem; }
-  .nav .btn { margin-block-start: var(--s-4); }
-}
 
 /* --------------------------------------------------------------------------
    Reading progress — a hairline that fills as the page is read
@@ -893,6 +769,12 @@
 .frame--doctor > img { object-position: 10% 50%; }
 .frame--wide { aspect-ratio: 4 / 3; }
 .frame--team > img { object-position: 50% 60%; }
+/* The suite is the page's one group photograph, so from 60rem it takes
+   the wider column and a 5:4 frame (it read small at half width, 4:3). */
+@media (min-width: 60rem) {
+  .surgery-split { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .surgery-split .frame--team { aspect-ratio: 5 / 4; }
+}
 
 /* --------------------------------------------------------------------------
    Recovery — two columns: the title, the lead and the calls; the duo,

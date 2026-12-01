@@ -11,8 +11,8 @@ Live URL (planned): https://www.silkvision.net/ectropion-treatment-northern-virg
 
 ```
 index.html
-css/   fonts → tokens → base → components → sections → type → motion
-js/main.js
+css/   fonts → tokens → base → menu → components → sections → type → motion
+js/main.js  js/menu.js
 fonts/  images/  favicons  .nojekyll
 ```
 
@@ -45,6 +45,15 @@ title changed to match. It sits left of the copy from 60rem.
 
 The JSON-LD is the brief's schema. The FAQ answers in it match the page word
 for word; keep them in step.
+
+## Menu
+
+The header is the new Silk Vision navigation from `silk vision/site/polished.html`
+(the client's menu, word for word): `css/menu.css` is its stylesheet as it stands
+and `js/menu.js` its script in ES2015. Here, the two Ectropion rows (Eye Care and
+Cosmetics) link to this page. Poppins 500, which the menu uses, is served from
+`fonts/poppins-500-latin.woff2`. It is staging only: in Drupal the field holds
+`main` and the sticky call bar, and the site keeps its own header.
 
 ## Running inside Drupal
 

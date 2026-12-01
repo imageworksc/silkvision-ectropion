@@ -13,59 +13,17 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
 
 /* --------------------------------------------------------------------------
-   1 · Menu
-   A button with aria-expanded rather than a <details>: above 992px the panel
-   has to be a plain row, and forcing a closed <details> open in CSS means
-   fighting the browser's own hiding of its contents.
-   -------------------------------------------------------------------------- */
-const setupMenu = () => {
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('nav');
-  if (!toggle || !nav) return;
-
-  const setOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.dataset.open = String(open);
-  };
-
-  toggle.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  /* Escape closes it and returns focus to the control that opened it,
-     otherwise focus is stranded in a panel that is no longer on screen.
-
-     Bound to the document, not to nav. The toggle is nav's sibling, so right
-     after you open the menu — when focus is still sitting on the button —
-     a keydown on nav never fires and Escape did nothing at the one moment
-     you are most likely to press it. */
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (toggle.getAttribute('aria-expanded') !== 'true') return;
-    setOpen(false);
-    toggle.focus();
-  });
-
-  nav.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setOpen(false);
-  });
-};
-
-/* --------------------------------------------------------------------------
-   2 · Scroll state — the reading progress bar, the sticky header's shadow,
-   and the flag that retires the scroll cue once it has done its job.
+   1 · Scroll state — the reading progress bar. The menu has its own script
+   (js/menu.js).
    -------------------------------------------------------------------------- */
 const setupScroll = () => {
   const bar = document.getElementById('progress');
-  const header = document.getElementById('siteHeader');
   let ticking = false;
 
   const read = () => {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : '0');
-    if (header) header.dataset.stuck = String(y > 8);
-    root.dataset.scrolled = String(y > 40);
     ticking = false;
   };
 
@@ -82,7 +40,7 @@ const setupScroll = () => {
 };
 
 /* --------------------------------------------------------------------------
-   3 · Scroll reveals
+   2 · Scroll reveals
    The flag goes on <html> from here, so a target is only ever hidden while
    the page is in a position to bring it back.
    -------------------------------------------------------------------------- */
@@ -123,7 +81,7 @@ const setupReveals = () => {
 };
 
 /* --------------------------------------------------------------------------
-   4 · The sticky call bar
+   3 · The sticky call bar
    On a phone, once the hero and its two buttons have scrolled away. Hidden
    again at the closing band, which carries the same two actions full size.
    -------------------------------------------------------------------------- */
@@ -151,7 +109,7 @@ const setupStickyCta = () => {
 };
 
 /* --------------------------------------------------------------------------
-   5 · Accordions — the FAQ opens softly
+   4 · Accordions — the FAQ opens softly
    <details> opens in one frame: the answer appears and everything under it
    jumps. Here the row's height eases between closed and open, the answer
    fades in a beat behind it, and the chevron turns as the move starts, not
@@ -219,7 +177,6 @@ const setupAccordions = () => {
   });
 };
 
-setupMenu();
 setupScroll();
 setupReveals();
 setupStickyCta();

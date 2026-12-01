@@ -51,7 +51,7 @@
      midpoint, so nothing shifts hue. */
   --fill-action: var(--plum-500);   /* buttons, ticks, the OBS table column */
   --fill-deep: var(--ink-700);      /* the dark bands                      */
-  --fill-accent: var(--plum-500);   /* nav underline, reading progress     */
+  --fill-accent: var(--plum-500);   /* reading progress                    */
   /* The scrim is even, so its alpha is set by the worst case rather than by
      how it looks over the dark half: at .78, white on the photograph's very
      brightest pixel still measures 8.1:1, and the 80%-white body copy 5.9:1.

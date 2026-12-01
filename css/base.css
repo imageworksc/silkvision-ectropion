@@ -7,7 +7,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--s-9);
+  /* clears the sticky menu bar (about 80px) when a link jumps to a section */
+  scroll-padding-top: 9.6rem;
   /* Matches the Silk Vision site theme, which sets the same value, so the
      page measures the same on staging and in Drupal: 1rem = 10px. Sizes in
      this project are written on that base. Media queries ignore this and
@@ -178,10 +179,7 @@ body { margin: 0; }
 /* Pressed. Hover does not exist on a touch screen, so every link answers a
    finger: anything that lifts on hover seats back down, anything that only
    recolours dips instead. */
-:where(.nav a, .brand):active {
-  transform: none;
-}
-:where(.topbar a, .site-footer a, .compare a, .nav a:not(.btn)):active {
+:where(.site-footer a, .compare a):active {
   opacity: .62;
 }
 

@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Menu — the Silk Vision navigation, from silk vision/site/polished.html
+   (the client's menu, word for word: the 11-11 file, then the later 08-19
+   file for Eye Care and Cosmetics). Copied as it stands so both stay in
+   step; only this header comment differs. Set in px and scoped to
+   #sv-header-wrap / .sv-*, so neither the Drupal theme's 10px root nor this
+   page's own rules reach it. Behaviour in js/menu.js.
+
+   A brand-blue strip for Pay Bill Online, Special Offers and the phone; a
+   white bar with the logo on the left, the tabs centred on the page and
+   Book Your Free Consultation as the one button. Three mega panels:
+   Vision Correction, Eye Care and Cosmetics, each with two columns and a
+   footer prompt; About, Patients and Contact are plain tabs. Items with no
+   page of their own yet are .sv-row text instead of links.
+   ========================================================================== */
+
+#sv-header-wrap {
+  --blue-500: #005894;
+  --blue-400: #1e7fbe;
+  --plum-500: #800080;
+  --tile: #eef2f6;
+  --grey-900: #2a3538;
+  --hairline: rgb(1 53 89 / .1);
+  /* panel colours and dividers as in the 11-11 menu */
+  --line: #ececec;
+  --blue-tint: #eaf3fb;
+  --plum-tint: #f8ecf8;
+  --row-ink: #2d4255;
+  --row-note: #5a6675;
+  --muted: #767676;
+  --font-ui: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-copy: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --shadow-card: 0 1px 2px rgb(1 53 89 / .05), 0 12px 32px -8px rgb(1 53 89 / .16);
+  --ease: cubic-bezier(.22, .9, .3, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);   /* overshoots a little, then settles */
+  --t-fast: .18s;
+  --tap: 44px;
+  /* content column: 1180px, so the logo and Contact sit close to the tabs
+     rather than out at the corners of a wide screen */
+  --side: max(24px, calc((100% - 1180px) / 2));
+  --strip: 40px;   /* height of the blue strip, which scrolls away */
+
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(-1 * var(--strip));
+  z-index: 900;
+  /* set here rather than inherited: the Drupal theme puts the page at 10px
+     with a 1.5 line height, which shifted every line by half a pixel */
+  font-size: 16px;
+  line-height: normal;
+  font-family: var(--font-copy);
+  color: var(--grey-900);
+}
+/* Drupal: the theme gives #page-wrapper overflow-x: hidden, which turns it
+   into a scroll container of its own, and a sticky header inside one never
+   sticks; it scrolled away with the page. clip cuts the sideways overflow
+   just the same without that side effect, as on the Entropion page. Only a
+   page that holds this header is touched. */
+#page-wrapper:has(#sv-header-wrap) { overflow-x: clip; }
+#sv-header-wrap,
+#sv-header-wrap *,
+#sv-header-wrap *::before,
+#sv-header-wrap *::after { box-sizing: border-box; }
+:where(#sv-header-wrap) a { text-decoration: none; color: inherit; }
+:where(#sv-header-wrap) p { margin: 0; }
+:where(#sv-header-wrap) ul { list-style: none; margin: 0; padding: 0; }
+/* zero specificity, like the resets above: as a plain #id rule it outranked
+   .sv-nav-btn and set the tabs in Inter instead of Poppins */
+:where(#sv-header-wrap) button { font-family: inherit; }
+#sv-header-wrap :focus-visible {
+  outline: 2px solid var(--blue-400);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* --- The strip ----------------------------------------------------------- */
+.sv-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--strip);
+  padding: 0 var(--side);
+  background: var(--blue-500);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / .88);
+}
+.sv-strip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+.sv-strip a:hover { color: #fff; }
+.sv-strip-group { display: flex; align-items: center; gap: 24px; height: 100%; }
+.sv-strip svg { width: 15px; height: 15px; fill: currentColor; flex: none; transform-origin: 50% 60%; }
+/* on hover the handset rings: a short shake, then still */
+@keyframes sv-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-16deg); }
+  40% { transform: rotate(13deg); }
+  60% { transform: rotate(-9deg); }
+  80% { transform: rotate(5deg); }
+}
+.sv-strip .sv-phone:hover svg { animation: sv-ring .6s var(--ease); }
+
+/* --- The bar ------------------------------------------------------------- */
+/* three columns: logo, tabs, button; the outer two share what is left, so
+   the tabs sit on the centre line of the page */
+.sv-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--side);
+  background: #fff;
+  border-bottom: 1px solid var(--hairline);
+}
+.sv-logo { display: inline-flex; align-items: center; justify-self: start; min-height: var(--tap); }
+.sv-logo img { display: block; width: 160px; height: auto; transition: transform .35s var(--spring); }
+.sv-logo:hover img { transform: scale(1.04); }
+
+.sv-nav { display: flex; align-items: center; gap: 2px; }
+.sv-nav-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--r-md);
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--blue-500);
+  white-space: nowrap;
+}
+/* the chip behind a tab grows out from its middle instead of just appearing */
+.sv-nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tile);
+  opacity: 0;
+  transform: scale(.7);
+  transition: opacity var(--t-fast) var(--ease), transform .35s var(--spring);
+}
+.sv-nav-btn:hover::before,
+.sv-trigger.sv-open .sv-nav-btn::before { opacity: 1; transform: none; }
+/* a small solid caret, turned over while the panel is open */
+.sv-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform .35s var(--spring);
+}
+.sv-trigger.sv-open .sv-caret { transform: rotate(180deg); }
+/* pointing at a closed tab nudges its caret down, towards the panel */
+.sv-trigger:not(.sv-open) .sv-nav-btn:hover .sv-caret { transform: translateY(2px); }
+
+/* --- Right end: Book a consultation ------------------------------------ */
+.sv-actions { display: flex; align-items: center; justify-self: end; }
+
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--plum-500);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform .35s var(--spring);
+}
+.sv-btn:hover { transform: translateY(-3px); }
+.sv-btn:active { transform: translateY(0); }
+
+/* --- Panels -------------------------------------------------------------- */
+.sv-trigger { position: relative; }
+.sv-panel {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: -6px;
+  z-index: 10;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility 0s linear var(--t-fast);
+}
+.sv-trigger.sv-open .sv-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility 0s;
+}
+/* strip from the tab to its panel, so the pointer can cross the gap */
+.sv-trigger::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  right: -12px;
+  height: 28px;
+}
+/* and a second strip across the whole width of an open panel, carried by the
+   panel itself so it is exactly as wide and follows it when it is slid back
+   into view: a pointer heading diagonally for the far column used to leave
+   the narrow strip under the tab, and the panel shut and opened again */
+.sv-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 26px;
+}
+/* a mega panel: two columns over a footer prompt that runs edge to edge.
+   No overflow: hidden here, or it would clip the strip above; the footer
+   rounds its own lower corners instead */
+.sv-panel--mega { width: 640px; padding: 0; }
+.sv-panel-cols { display: grid; grid-template-columns: 1fr 1fr; padding: 24px 20px 8px; }
+.sv-col + .sv-col { border-left: 1px solid var(--line); padding-left: 20px; margin-left: 20px; }
+
+/* group heading: purple on a soft purple tint, as in the 11-11 menu */
+.sv-group-label {
+  margin: 0 0 10px;   /* all four sides: the theme's p rule sets a margin too */
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--plum-tint);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--plum-500);
+}
+
+/* Rows: a name and one line under it. A row is a link (a) or, while its
+   page does not exist yet, a .sv-row: laid out and lit on hover the same
+   way, but with no link and the plain pointer. */
+.sv-list :is(a, .sv-row) {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  transition: background-color var(--t-fast) var(--ease);
+}
+.sv-row { cursor: default; }
+.sv-list :is(a, .sv-row):hover,
+.sv-list a:focus-visible { background: var(--blue-tint); }
+/* the words step 4px to the right as the row is pointed at; the note follows
+   a beat later, so the pair moves as one soft motion rather than a jump */
+.sv-item,
+.sv-note { transition: transform .28s var(--ease), color var(--t-fast) var(--ease); }
+.sv-note { transition-delay: .03s; }
+.sv-list :is(a, .sv-row):hover :is(.sv-item, .sv-note),
+.sv-list a:focus-visible :is(.sv-item, .sv-note) { transform: translateX(4px); }
+.sv-list :is(a, .sv-row):hover .sv-item,
+.sv-list a:focus-visible .sv-item { color: var(--blue-500); }
+.sv-item {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--row-ink);
+}
+.sv-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--row-note);
+}
+
+/* Lenses We Use: a small blue heading inside a column, with a divider after
+   it, over a compact list set in from the column with a light blue rule
+   down its left edge, as in the 11-11 menu */
+.sv-sub-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 12px 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--blue-500);
+}
+.sv-sub-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.sv-list--sub {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--blue-tint);
+}
+.sv-list--sub :is(a, .sv-row) { padding: 7px 12px; }
+.sv-list--sub .sv-item { font-size: 14.5px; }
+.sv-list--sub .sv-note { margin-top: 1px; }
+
+/* See all: blue text closing a list, whose arrow steps out on hover. Row
+   direction is set here so the touch-screen rule that stacks every row into
+   a column does not drop the arrow onto a line of its own. */
+.sv-list :is(a, .sv-row).sv-see-all {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-500);
+}
+.sv-see-all .sv-arrow { display: inline-block; transition: transform .35s var(--spring); }
+.sv-list :is(a, .sv-row).sv-see-all:hover .sv-arrow,
+.sv-list a.sv-see-all:focus-visible .sv-arrow { transform: translateX(4px); }
+/* resource links, set off from the procedures above them by a grey divider */
+.sv-list--resource { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* The footer prompt: a question and one outlined action. The whole strip is
+   the target (the link's ::after covers it), so pointing anywhere on it fills
+   the strip purple and turns the button white, as in the 08-19 menu. */
+.sv-panel-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  /* the panel's corner radius less its 1px border */
+  border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px);
+  background: #fff;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.sv-panel-foot:hover { background: var(--plum-500); color: rgb(255 255 255 / .85); }
+.sv-foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid var(--plum-500);
+  border-radius: var(--r-md);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum-500);
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform .35s var(--spring);
+}
+.sv-foot-link::after { content: ''; position: absolute; inset: 0; }
+.sv-panel-foot:hover .sv-foot-link { background: #fff; border-color: #fff; color: var(--plum-500); transform: translateY(-2px); }
+
+/* --- Phone and tablet ----------------------------------------------------- */
+.sv-burger,
+.sv-mobile-only { display: none; }
+.sv-burger {
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: #fff;
+  color: var(--grey-900);
+  cursor: pointer;
+}
+.sv-burger svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sv-burger .sv-ico-close { display: none; }
+.sv-burger[aria-expanded="true"] .sv-ico-menu { display: none; }
+.sv-burger[aria-expanded="true"] .sv-ico-close { display: block; }
+
+/* on a touch screen every row is at least a fingertip tall */
+@media (pointer: coarse) {
+  .sv-list :is(a, .sv-row) { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
+}
+
+/* small laptops: with six tabs the bar needs 1148px at full size, so below
+   1200 it tightens; tightened, it fits down to 1024 */
+@media screen and (max-width: 1199px) {
+  #sv-header-wrap { --side: 16px; }
+  .sv-bar { gap: 12px; }
+  .sv-logo img { width: 128px; }
+  .sv-nav-btn { padding: 0 7px; font-size: 15px; }
+  .sv-btn { padding: 0 14px; font-size: 14px; }
+}
+
+@media screen and (max-width: 1023px) {
+  #sv-header-wrap { --side: 16px; --strip: var(--tap); }
+  .sv-strip { justify-content: space-between; }
+  .sv-bar { display: flex; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+  .sv-logo img { width: 140px; }
+  .sv-burger { display: inline-flex; }
+  .sv-actions { display: none; }
+
+  /* the menu is a sheet that drops from under the bar, edge to edge */
+  .sv-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px 20px;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  .sv-nav.sv-nav-open { display: flex; }
+
+  .sv-trigger::after,
+  .sv-panel::before { display: none; }
+  .sv-nav-btn {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 54px;
+    padding: 0 8px;
+    font-size: 17px;
+  }
+  .sv-trigger + .sv-trigger,
+  .sv-nav-item { border-top: 1px solid var(--hairline); }
+
+  .sv-panel,
+  .sv-panel--mega {
+    position: static;
+    display: none;
+    width: auto;
+    margin: 2px 0 10px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+  .sv-trigger.sv-open .sv-panel { display: block; }
+  /* tablets: the groups sit two to a row */
+  .sv-panel-cols { padding: 0; column-gap: 12px; }
+  .sv-panel-foot { justify-content: flex-start; margin: 10px 0 4px; border-radius: var(--r-lg); }
+  .sv-col + .sv-col { border-left: none; padding-left: 0; margin-left: 0; }
+  .sv-list :is(a, .sv-row) { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
+
+  .sv-mobile-only { display: flex; }
+  .sv-mobile-link { display: none; }
+  .sv-mobile-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+  }
+  .sv-mobile-actions .sv-btn { width: 100%; margin: 0; min-height: var(--tap); }
+}
+
+/* below 768px the strip keeps only the phone; its two links move into the
+   menu, as plain rows above the booking button */
+@media screen and (max-width: 767px) {
+  .sv-strip-left { display: none; }
+  .sv-mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--blue-500);
+  }
+  .sv-mobile-actions { gap: 0; padding-top: 0; }
+  .sv-mobile-actions .sv-btn { margin-top: 16px; }
+}
+
+/* phones: one group under the other */
+@media screen and (max-width: 640px) {
+  .sv-panel-cols { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 380px) {
+  .sv-logo img { width: 128px; }
+}
+
+/* --- Very large screens -------------------------------------------------
+   At 100% scaling a 4K or 5K display is 3840–5120 CSS px wide, and a header
+   set in px shrinks to a thin strip across the middle. Past 2400px the whole
+   header scales up in steps, so it keeps the proportions it has at 1920. */
+@media screen and (min-width: 2400px) { #sv-header-wrap { zoom: 1.25; } }
+@media screen and (min-width: 2880px) { #sv-header-wrap { zoom: 1.5; } }
+@media screen and (min-width: 3360px) { #sv-header-wrap { zoom: 1.75; } }
+@media screen and (min-width: 3840px) { #sv-header-wrap { zoom: 2; } }
+@media screen and (min-width: 4480px) { #sv-header-wrap { zoom: 2.33; } }
+@media screen and (min-width: 5120px) { #sv-header-wrap { zoom: 2.67; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #sv-header-wrap *,
+  #sv-header-wrap *::before,
+  #sv-header-wrap *::after { transition: none !important; animation: none !important; }
+}
+
+/* set on <html> while the phone menu is open, so the page behind stays put */
+html.sv-lock { overflow: hidden; }
+/* Drupal: the theme sets body { overflow-x: hidden !important; height: 100% }.
+   Once <html> is no longer overflow: visible, body's overflow stops passing
+   to the window and body becomes a scroll box one screen tall, so opening
+   the menu threw the page back to the top. Kept visible while locked, body
+   stays out of the way and the page keeps its place. */
+html.sv-lock body { overflow: visible !important; }

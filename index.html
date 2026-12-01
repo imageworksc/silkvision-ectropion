@@ -101,15 +101,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=96">
-<link rel="stylesheet" href="css/tokens.css?v=96">
-<link rel="stylesheet" href="css/base.css?v=96">
-<link rel="stylesheet" href="css/components.css?v=96">
-<link rel="stylesheet" href="css/sections.css?v=96">
-<link rel="stylesheet" href="css/type.css?v=96">
-<link rel="stylesheet" href="css/motion.css?v=96">
+<link rel="stylesheet" href="css/fonts.css?v=97">
+<link rel="stylesheet" href="css/tokens.css?v=97">
+<link rel="stylesheet" href="css/base.css?v=97">
+<link rel="stylesheet" href="css/menu.css?v=97">
+<link rel="stylesheet" href="css/components.css?v=97">
+<link rel="stylesheet" href="css/sections.css?v=97">
+<link rel="stylesheet" href="css/type.css?v=97">
+<link rel="stylesheet" href="css/motion.css?v=97">
 
-<script src="js/main.js?v=96" defer></script>
+<script src="js/main.js?v=97" defer></script>
+<script src="js/menu.js?v=97" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -127,8 +129,6 @@
 <svg class="icon-sheet" width="0" height="0" aria-hidden="true" focusable="false">
 <defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M12.5 5.5L19 12l-6.5 6.5"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.8 12.6l4.6 4.6L19.4 7"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.8 3.4h3.1l1.5 3.9-2 1.4a12.3 12.3 0 006 6l1.4-2 3.9 1.5v3.1a2 2 0 01-2.2 2A17.6 17.6 0 013.3 5.6a2 2 0 012-2.2z"/></symbol>
@@ -157,40 +157,211 @@
 </defs>
 </svg>
 
-<!-- ===== HEADER — shared by every Silk Vision page; do not edit per page == -->
-<div class="topbar">
-  <div class="wrap cluster cluster--between">
-    <div class="cluster">
-      <a href="https://www.mypatientvisit.com/#/login?practiceID=FCPGUL" target="_blank" rel="noopener">Pay Bill Online</a>
+<!-- ===== HEADER — the Silk Vision navigation, shared with
+     silk vision/site/polished.html; styles in css/menu.css, behaviour in
+     js/menu.js. Staging only: in Drupal the site's own header is used. === -->
+<div id="sv-header-wrap">
+  <div class="sv-strip">
+    <div class="sv-strip-group sv-strip-left">
+      <a href="https://www.mypatientvisit.com/#/login?practiceID=FCPGUL">Pay Bill Online</a>
       <a href="https://www.silkvision.net/special-offers">Special Offers</a>
     </div>
-    <a href="tel:+17038769700"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call or Text: (703)&nbsp;876-9700</a>
+    <a class="sv-phone" href="tel:+17038769700"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="sv-phone-label">Call or Text:</span> (703) 876-9700</a>
   </div>
-</div>
 
-<header class="site-header" id="siteHeader">
-  <div class="wrap">
-    <a class="brand" href="https://www.silkvision.net/">
-      <img src="images/logo.png" width="200" height="50" alt="Silk Vision &amp; Surgical Center — home">
+  <header class="sv-bar" role="banner" aria-label="Site header">
+    <a class="sv-logo" href="https://www.silkvision.net/">
+      <img src="images/logo.png" alt="Silk Vision &amp; Surgical Center" width="200" height="50">
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
-      <svg class="ico ico--menu" aria-hidden="true"><use href="#i-menu"/></svg>
-      <svg class="ico ico--close" aria-hidden="true"><use href="#i-close"/></svg>
-      <span class="nav-toggle__shut">Menu</span>
-      <span class="nav-toggle__open">Close</span>
+    <!-- before the nav in the markup, so Tab goes from the button straight into
+         the menu it opens; on screen it sits at the far right -->
+    <button class="sv-burger" id="sv-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav">
+      <svg class="sv-ico-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="sv-ico-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
 
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="https://www.silkvision.net/silk-vision-lasik-eye-surgery-center">Vision Correction</a>
-      <a href="https://www.silkvision.net/cataract-surgery-and-cataract-removal">Eye Care</a>
-      <a href="https://www.silkvision.net/trusted-eye-physicians-and-surgeons-northern-virginia">About</a>
-      <a href="https://www.silkvision.net/registration-consent-forms">Patients</a>
-      <a class="btn btn--solid" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book a consultation
-        <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <nav class="sv-nav" id="sv-nav" aria-label="Main navigation">
+
+      <!-- Vision Correction -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-vision">
+          Vision Correction <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-vision">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Keep Your Lens</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/silk-vision-lasik-eye-surgery-center">
+                <span class="sv-item">LASIK</span>
+                <span class="sv-note">Reshapes the cornea with a laser</span></a></li>
+              <li><a href="https://www.silkvision.net/photorefractive-keratectomy-prk">
+                <span class="sv-item">PRK</span>
+                <span class="sv-note">Photorefractive Keratectomy</span></a></li>
+              <li><a href="https://www.silkvision.net/evo-icl-welcome-future-vision">
+                <span class="sv-item">EVO ICL</span>
+                <span class="sv-note">An implanted lens, cornea untouched</span></a></li>
+              </ul>
+              <ul class="sv-list sv-list--resource">
+              <li><a class="sv-see-all" href="https://www.silkvision.net/lasik-faqs">LASIK FAQ <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">Lens Replacement</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">
+                <span class="sv-item">Refractive Lens Exchange</span>
+                <span class="sv-note">RLE &mdash; the procedure that replaces your lens</span></a></li>
+              </ul>
+              <p class="sv-sub-label">Lenses We Use</p>
+              <ul class="sv-list sv-list--sub">
+              <li><a href="https://www.silkvision.net/adjust-your-lens-your-lifestyle-after-cataract-surgery">
+                <span class="sv-item">LAL</span>
+                <span class="sv-note">Light Adjustable Lens</span></a></li>
+              <li><span class="sv-row">
+                <span class="sv-item">PanOptix</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Vivity</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">PureSee</span></span></li>
+              <li><span class="sv-row sv-see-all">See all lens options <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Not sure which fits?</span>
+            <a class="sv-foot-link" href="https://www.silkvision.net/lasik-self-evaluation-test">Take the Self-Test &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eye Care -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-eyecare">
+          Eye Care <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-eyecare">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Cataract Care</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/cataract-surgery-and-cataract-removal">
+                <span class="sv-item">Cataract Surgery</span></a></li>
+              <li><a href="https://www.silkvision.net/adjust-your-lens-your-lifestyle-after-cataract-surgery">
+                <span class="sv-item">Light Adjustable Lens</span>
+                <span class="sv-note">Fine-tuned after surgery</span></a></li>
+              <li><a href="https://www.silkvision.net/visual-rejuvenation">
+                <span class="sv-item">Cataract Touch-Ups</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">Conditions We Treat</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/advanced-cornea-care-northern-virginia">
+                <span class="sv-item">Cornea</span></a></li>
+              <li><a href="https://www.silkvision.net/glaucoma">
+                <span class="sv-item">Glaucoma</span></a></li>
+              <li><a href="https://www.silkvision.net/eye-care/dry-eyes">
+                <span class="sv-item">Dry Eyes</span></a></li>
+              <li><a href="https://www.silkvision.net/keratoconus">
+                <span class="sv-item">Keratoconus</span>
+                <span class="sv-note">Progressive thinning of the cornea</span></a></li>
+              <li><a href="https://www.silkvision.net/pterygium">
+                <span class="sv-item">Pterygium</span>
+                <span class="sv-note">Growth on the surface of the eye</span></a></li>
+              <li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+                <span class="sv-item">Entropion</span>
+                <span class="sv-note">Eyelid turns inward</span></a></li>
+              <li><a href="https://www.silkvision.net/ectropion-treatment-northern-virginia" aria-current="page">
+                <span class="sv-item">Ectropion</span>
+                <span class="sv-note">Eyelid turns outward</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Ready to be seen?</span>
+            <a class="sv-foot-link" href="https://w31qe7s2lq5.typeform.com/SilkVisionForm">Request an Appointment &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cosmetics -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-cosmetics">
+          Cosmetics <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-cosmetics">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Eyelid Surgery</p>
+              <ul class="sv-list">
+              <li><span class="sv-row">
+                <span class="sv-item">Upper Eyelid Lift</span>
+                <span class="sv-note">Blepharoplasty</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Lower Eyelid Lift</span>
+                <span class="sv-note">Blepharoplasty</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Droopy Eyelid Repair</span>
+                <span class="sv-note">Ptosis</span></span></li>
+              <li><a href="https://www.silkvision.net/eyebrow-forehead-lift">
+                <span class="sv-item">Brow Lift</span></a></li>
+              <li><a href="https://www.silkvision.net/ziplyft-eyelid-lift">
+                <span class="sv-item">Ziplyft&trade; Eyelid Lift</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">More Treatments</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+                <span class="sv-item">Entropion</span>
+                <span class="sv-note">Eyelid turns inward</span></a></li>
+              <li><a href="https://www.silkvision.net/ectropion-treatment-northern-virginia" aria-current="page">
+                <span class="sv-item">Ectropion</span>
+                <span class="sv-note">Eyelid turns outward</span></a></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Eyelid Lesions &amp; Growths</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Botox &amp; Fillers</span></span></li>
+              </ul>
+              <ul class="sv-list sv-list--resource">
+              <li><span class="sv-row sv-see-all">Cosmetics Overview <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              <li><span class="sv-row sv-see-all">Meet Our Cosmetic Specialist <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Curious what's possible?</span>
+            <a class="sv-foot-link" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book a Consultation &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- About, Patients and Contact are plain tabs with no panel -->
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://www.silkvision.net/trusted-eye-physicians-and-surgeons-northern-virginia">About</a>
+      </div>
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://www.silkvision.net/registration-consent-forms">Patients</a>
+      </div>
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://w31qe7s2lq5.typeform.com/SilkVisionForm">Contact</a>
+      </div>
+
+      <!-- on phones and tablets the strip drops its two links, so the menu carries them, and the booking button sits at its foot -->
+      <div class="sv-mobile-only sv-mobile-actions">
+        <a class="sv-mobile-link" href="https://www.mypatientvisit.com/#/login?practiceID=FCPGUL">Pay Bill Online</a>
+        <a class="sv-mobile-link" href="https://www.silkvision.net/special-offers">Special Offers</a>
+        <a class="sv-btn" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book Your Free Consultation</a>
+      </div>
     </nav>
-  </div>
-</header>
+
+    <div class="sv-actions">
+      <a class="sv-btn" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book Your Free Consultation</a>
+    </div>
+  </header>
+</div>
 
 <main id="sv-main" class="html-wrapper">
 
@@ -404,7 +575,7 @@
 
   <!-- ===== WHEN REPAIR MAY BE RECOMMENDED — the suite beside the reasons == -->
   <section class="band band--paper" aria-labelledby="surgery-title">
-    <div class="wrap split split--middle split--wide-gutter">
+    <div class="wrap split split--middle split--wide-gutter surgery-split">
       <div class="stack" data-reveal>
         <div class="stack head">
           <h2 id="surgery-title">When Ectropion Repair May Be Recommended</h2>
