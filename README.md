@@ -27,6 +27,11 @@ call bar and every section pattern. Added for this page, at the end of
 - `.offices`, the two offices in the locations section,
 - `.compare--second`, the comparison with the plum column on ectropion.
 
+The three section photographs come from silkvision.net and differ from the
+entropion page's: `eyelid-exam.jpg` (evaluation), `surgical-team.jpg`
+(Dr. Silk and his team in the surgical suite) and `consultation-desk.jpg`
+(what to expect). They run landscape here (`.frame--wide`, 4:3).
+
 `images/ectropion-diagram.webp` is the entropion diagram with the lower lid
 turned outward and the labels and title changed to match.
 
@@ -63,4 +68,5 @@ conflicts.
       Ectropion Treatment, beside Entropion Treatment.
 - [ ] Upload the section photos to Cloudinary (`dsjbq35es`) and swap the
       local `images/*` paths, including `og:image`.
+- [ ] Confirm the practice is happy to show the team photograph here.
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` at go-live.
