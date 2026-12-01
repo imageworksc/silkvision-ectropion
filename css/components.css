@@ -769,12 +769,6 @@
 .frame--doctor > img { object-position: 10% 50%; }
 .frame--wide { aspect-ratio: 4 / 3; }
 .frame--team > img { object-position: 50% 60%; }
-/* The suite is the page's one group photograph, so from 60rem it takes
-   the wider column and a 5:4 frame (it read small at half width, 4:3). */
-@media (min-width: 60rem) {
-  .surgery-split { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .surgery-split .frame--team { aspect-ratio: 5 / 4; }
-}
 
 /* --------------------------------------------------------------------------
    Recovery — two columns: the title, the lead and the calls; the duo,
