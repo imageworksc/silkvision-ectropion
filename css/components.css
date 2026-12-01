@@ -1,6 +1,6 @@
 /* ==========================================================================
    Components — buttons, icons, nav, table, progress, frames, FAQ, sticky bar,
-   and the entropion page's own set at the end
+   and the eyelid pages' own sets at the end
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -407,9 +407,9 @@
 .sticky-cta[data-shown="true"] { visibility: visible; transition-delay: 0s; }
 
 /* ==========================================================================
-   The entropion set
-   Added for this page. Reads off the shared tokens only, and introduces no
-   colour, radius or duration of its own.
+   The eyelid set — shared with the entropion page
+   Built for the entropion page and used here as is. Reads off the shared
+   tokens only, and introduces no colour, radius or duration of its own.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -448,9 +448,8 @@
 /* --------------------------------------------------------------------------
    The diagram, on the page itself
    On the frame's solid navy the illustration read as a heavy block, so it
-   now stands on the white band with no frame at all. Its labels were white,
-   drawn into the image, so this page uses a copy recoloured to the brand
-   navy and set a little heavier (entropion-diagram-light.webp).
+   now stands on the white band with no frame at all, its labels drawn in
+   the brand navy (ectropion-diagram-v2.webp).
    -------------------------------------------------------------------------- */
 
 .diagram-plain img { inline-size: 100%; block-size: auto; }
@@ -503,12 +502,6 @@
 .fit__list--discs .tick { flex: none; inline-size: 2.8rem; block-size: 2.8rem; }
 .fit__list--discs .tick .ico { inline-size: 1.76rem; block-size: 1.76rem; stroke-width: 2.4; }
 
-/* The consultation photo: the patient stands right of centre, so the
-   frame is a touch narrower (3:4) and anchored right, which trims the
-   clinician's arm and puts her in the middle. */
-.frame--centred { aspect-ratio: 3 / 4; }
-.frame--centred > img { object-position: 100% 50%; }
-
 /* A note under a photograph runs the photograph's full width. */
 #sv-main .fine--wide { max-width: none; }
 
@@ -520,20 +513,6 @@
   .fit__list.fit__list--rows3.fit__list--open li:nth-child(1),
   .fit__list.fit__list--rows3.fit__list--open li:nth-child(4) { border-block-start: 0; }
   .fit__list.fit__list--rows3.fit__list--open li:nth-child(3) { border-block-end: 0; }
-}
-
-/* A list title set exactly like the paragraph under the section's title
-   (which #sv-main's body rule sets at the copy size): the reading face, the
-   copy size and leading, the soft colour — one weight up (Inter 600, the
-   system's emphasis weight) so it reads as the list's lead-in. It stays
-   an h3 for structure. */
-#sv-main .fit__lead.fit__lead--as-lead {
-  font-family: var(--font-body);
-  font-size: var(--t-copy);
-  font-weight: 600;
-  line-height: var(--lh-copy);
-  letter-spacing: var(--ls-copy);
-  color: var(--text-soft);
 }
 
 /* On navy, plum is 1.35:1 and disappears: the marks take the band's cyan. */
@@ -605,15 +584,6 @@
 .caveat { color: var(--text-soft); }
 
 /* --------------------------------------------------------------------------
-   Surgery — the suite shown whole beside the reasons. The photograph is
-   portrait, so it takes the portrait frame rather than a wide crop that
-   left a wall and a light. The two paragraphs that explain the repair sit
-   under the list.
-   -------------------------------------------------------------------------- */
-
-.surgery-frame > img { object-position: 50% 45%; }
-
-/* --------------------------------------------------------------------------
    At a glance — a slim tint band, no card: the title, then
    the six statements in two columns (first three left, last three right
    from 48rem), each led by a plum dot. The two columns share their rows,
@@ -637,10 +607,6 @@
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .glance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Two statements break where the client chose, on desktop only; on
-   narrower screens they wrap naturally. */
-.br-wide { display: none; }
-@media (min-width: 80rem) { .br-wide { display: inline; } }
 /* The ticked lists' hairlines: one rule between statements, none over
    the first or under the last of each column. */
 #sv-main .glance-list li {
@@ -722,17 +688,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   Recovery — the copy ranged left, then its two buttons
-   -------------------------------------------------------------------------- */
-
-.recovery-links { display: grid; inline-size: 100%; padding-block-start: var(--s-3); }
-
-/* --------------------------------------------------------------------------
    Entropion vs. ectropion — the filled comparison table
    -------------------------------------------------------------------------- */
 
 /* The filled comparison: the base .compare's header bars and tinted
-   columns (plum for entropion, navy for ectropion), framed as one card. Below 48rem each row stacks: its label across the top,
+   columns (plum for the first answer, navy for the second), framed as one
+   card; this page swaps them with .compare--second, below. Below 48rem
+   each row stacks: its label across the top,
    the two answers side by side under their colours. */
 .compare-wrap:has(.compare--filled) {
   overflow: hidden;
@@ -779,13 +741,11 @@
   .treat__intro { display: contents; }
   .treat__intro .caveat { order: 1; }
 
-  /* The three portrait photographs go landscape, so each takes about
-     half the height while still showing its subject. */
+  /* The portrait photograph goes landscape, so it takes about half the
+     height while still showing its subject: Dr. Silk's head and the
+     handshake. */
   .frame--phone-wide { aspect-ratio: 4 / 3; }
-  /* Each crop anchored on the person: Dr. Silk's head and the handshake,
-     the patient's face and shoulders. */
   .frame--doctor.frame--phone-wide > img { object-position: 40% 8%; }
-  .frame--centred.frame--phone-wide > img { object-position: 62% 18%; }
 }
 
 /* When surgery may be recommended: the photo is second in the markup so
@@ -795,11 +755,12 @@
 }
 
 @media (max-width: 47.99rem) {
-  /* The diagram's own canvas carries a wide white margin; trim it. */
+  /* The diagram's own canvas carries a wide white margin; trim it, a
+     little less at the top so its title shows whole. */
   .diagram-plain { overflow: hidden; }
-  .diagram-plain img { margin-block: -8%; }
+  .diagram-plain img { margin-block: -4% -8%; }
 
-  /* What causes entropion: closer steps between the lead, the list and
+  /* What causes ectropion: closer steps between the lead, the list and
      the closing line. */
   .causes .stack--loose { gap: var(--s-5); }
 
@@ -810,12 +771,32 @@
 
 /* ==========================================================================
    The ectropion set
-   Added for this page, on the same tokens as the entropion set above.
+   This page's own components, in page order, on the same tokens as the
+   set above. Breakpoints: 48rem (phones), 60rem (the split), 64rem.
    ========================================================================== */
 
-/* The hero carries the brief's H1 and, under it, its one-line promise:
-   Poppins 600 a step under the title. type.css sets every p in #sv-main to
-   Inter 400 at the copy size through an id, so this needs the id too. */
+/* --------------------------------------------------------------------------
+   Shared mark — a white icon in a plum disc (locations, recovery)
+   -------------------------------------------------------------------------- */
+
+.disc-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 5.2rem;
+  block-size: 5.2rem;
+  border-radius: var(--r-pill);
+  background: var(--fill-action);
+  color: var(--white);
+}
+.disc-mark .ico { inline-size: 2.4rem; block-size: 2.4rem; }
+
+/* --------------------------------------------------------------------------
+   Hero — the brief's H1, then its one-line promise: Poppins 600 a step
+   under the title. type.css sets every p in #sv-main to Inter 400 at the
+   copy size through an id, so this needs the id too.
+   -------------------------------------------------------------------------- */
+
 .hero-titles { gap: var(--s-4); }
 #sv-main .hero p.hero-tagline {
   max-width: 30em;
@@ -828,17 +809,34 @@
 }
 @media (min-width: 48rem) { #sv-main .hero p.hero-tagline { max-width: min(30em, var(--text-max)); } }
 
-/* Symptoms with six signs: two columns of three from 48rem. The entropion
-   rules above assume eight (four rows), so the second column's top and
-   the first column's bottom move up one. */
+/* --------------------------------------------------------------------------
+   What is ectropion — the diagram faces right, so from 60rem it takes the
+   left column and the eye looks toward the copy. Phones keep reading
+   order: the copy, then the diagram.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 60rem) {
+  .what-split .diagram-plain { order: -1; }
+}
+
+/* --------------------------------------------------------------------------
+   Symptoms — six signs, two columns of three from 48rem. The set above
+   assumes eight (four rows), so the second column's top and the first
+   column's bottom move up one.
+   -------------------------------------------------------------------------- */
+
 @media (min-width: 48rem) {
   .fit__list.signs.signs--six { grid-template-rows: repeat(3, auto); }
   .fit__list.signs.signs--six li:nth-child(4) { border-block-end: 1px solid var(--hairline); }
   .fit__list.signs.signs--six li:nth-child(3) { border-block-end: 0; }
 }
 
-/* Watery and dry: the two reasons, each a title and a sentence beside its
-   plum mark, a hairline between them. */
+/* --------------------------------------------------------------------------
+   Duo — a short list of statements, each beside its mark, a hairline
+   between. Watery and dry uses it with titles and side by side from 48rem
+   (.duo--row); recovery uses it stacked, without titles.
+   -------------------------------------------------------------------------- */
+
 .duo { display: grid; }
 .duo li {
   display: flex;
@@ -852,16 +850,19 @@
 .duo__text { display: grid; gap: var(--s-2); }
 .duo h3 { font-size: var(--t-lead); color: var(--heading); }
 #sv-main .duo p { color: var(--text-soft); }
-/* Under the description, from 48rem: the two reasons side by side, one
-   hairline between them instead of over the second. */
+
 @media (min-width: 48rem) {
   .duo.duo--row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); }
   .duo.duo--row li { padding-block: 0; }
   .duo.duo--row li + li { padding-inline-start: var(--s-8); border-block-start: 0; border-inline-start: 1px solid var(--hairline); }
 }
 
-/* Prompt care: the signs come with their lead-in, so the list and its
-   line share the right-hand column (and its hairline) as one block. */
+/* --------------------------------------------------------------------------
+   Prompt care — the signs come with their lead-in, so the list and its
+   line share the right-hand column (and its hairline) as one block. The
+   list's own grid area and rule from the set above are reset inside it.
+   -------------------------------------------------------------------------- */
+
 .urgent__list { display: grid; gap: var(--s-4); }
 #sv-main .urgent p.urgent__intro { color: var(--white); font-weight: 600; }
 @media (min-width: 64rem) {
@@ -873,86 +874,75 @@
   .urgent__list .urgent__signs { grid-area: auto; padding-inline-start: 0; border-inline-start: 0; }
 }
 
-/* Locations: the two offices on the tint band itself, no card, stacked
-   with a hairline between, each led by the office mark in a plum disc.
-   The address is the link to Maps, so it reads as text until hovered. */
-.offices { display: grid; }
-.office-card {
-  display: flex;
-  align-items: center;
-  gap: var(--s-5);
-  padding-block: var(--s-6);
-}
-.office-card:first-child { padding-block-start: 0; }
-.office-card:last-child { padding-block-end: 0; }
-.office-card + .office-card { border-block-start: 1px solid var(--hairline); }
-.office-card__mark,
-.disc-mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  inline-size: 5.2rem;
-  block-size: 5.2rem;
-  border-radius: var(--r-pill);
-  background: var(--fill-action);
-  color: var(--white);
-}
-.office-card__mark .ico,
-.disc-mark .ico { inline-size: 2.4rem; block-size: 2.4rem; }
-.office-card__text { display: grid; gap: var(--s-1); }
-.office-card h3 { font-size: var(--t-lead); color: var(--heading); }
-#sv-main .office-card p { color: var(--text-soft); }
-#sv-main .office-card a { color: inherit; text-decoration: none; }
-#sv-main .office-card a:hover { color: var(--plum-600); text-decoration: underline; text-underline-offset: 3px; }
+/* --------------------------------------------------------------------------
+   Causes — the closing line in the soft copy colour, set here so it does
+   not depend on the site theme (which colours .measure.is-in the same).
+   -------------------------------------------------------------------------- */
 
-/* Phones: the intro column dissolves so the calls can follow the cards. */
+.causes .measure { color: var(--text-soft); }
+
+/* --------------------------------------------------------------------------
+   Photographs — the evaluation keeps the entropion page's portrait, its
+   crop moved toward the left edge so Dr. Silk shows whole (phones keep
+   the landscape crop from the mobile block above). The surgical suite
+   and the eye close-up run landscape: the suite is a group photograph a
+   portrait crop would cut, and the close-up is cropped 4:3 on Cloudinary
+   around the eye and lower lid.
+   -------------------------------------------------------------------------- */
+
+.frame--doctor > img { object-position: 10% 50%; }
+.frame--wide { aspect-ratio: 4 / 3; }
+.frame--team > img { object-position: 50% 60%; }
+
+/* --------------------------------------------------------------------------
+   Recovery — two columns: the title, the lead and the calls; the duo,
+   each sentence level with its plum disc. Phones: the calls come last.
+   -------------------------------------------------------------------------- */
+
+.recovery-split .duo li { align-items: center; gap: var(--s-5); }
 @media (max-width: 59.99rem) {
-  .locations__intro { display: contents; }
-  .locations__calls { order: 1; }
-}
-/* Phones: the two calls full width, as in the hero and the closing. */
-@media (max-width: 47.99rem) {
-  .locations__calls { flex-direction: column; align-items: stretch; inline-size: 100%; }
-  .locations__calls .btn { inline-size: 100%; }
+  .recovery__intro { display: contents; }
+  .recovery__calls { order: 1; }
 }
 
-/* The comparison with this page's condition in the second answer column:
-   the plum bar and plum column move there, the navy to the first. */
+/* --------------------------------------------------------------------------
+   Comparison — this page's condition is the second answer column, so the
+   plum bar and plum column move there and the navy to the first.
+   -------------------------------------------------------------------------- */
+
 .compare--filled.compare--second thead th:nth-child(2) { background: var(--ink-600); }
 .compare--filled.compare--second thead th:nth-child(3) { background: var(--fill-action); }
 #sv-main .compare.compare--second tbody td:nth-of-type(1) { background: rgb(0 73 123 / .05); font-weight: 400; color: var(--text-soft); }
 #sv-main .compare.compare--second tbody td:nth-of-type(2) { background: rgb(166 38 166 / .07); font-weight: 600; color: var(--plum-600); }
 
-/* Phones: the diagram's top trim is lighter here than on the entropion
-   page so its title, set higher in the canvas, shows whole. */
-@media (max-width: 47.99rem) {
-  .diagram-plain img { margin-block: -4% -8%; }
+/* --------------------------------------------------------------------------
+   Locations — the title, the line and the calls; the two offices on the
+   band itself, stacked with a hairline between, each led by its plum
+   disc. The address is the link to Maps, so it reads as text until
+   hovered. Phones: the offices, then the calls, full width.
+   -------------------------------------------------------------------------- */
+
+.offices { display: grid; }
+.office-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding-block: var(--s-6);
 }
+.office-entry:first-child { padding-block-start: 0; }
+.office-entry:last-child { padding-block-end: 0; }
+.office-entry + .office-entry { border-block-start: 1px solid var(--hairline); }
+.office-entry__text { display: grid; gap: var(--s-1); }
+.office-entry h3 { font-size: var(--t-lead); color: var(--heading); }
+#sv-main .office-entry p { color: var(--text-soft); }
+#sv-main .office-entry a { color: inherit; text-decoration: none; }
+#sv-main .office-entry a:hover { color: var(--plum-600); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Two section photographs run landscape (4:3) on this page: the surgical
-   suite, a group photograph a portrait crop would cut, and the eye
-   close-up from the entropion hero, cropped 4:3 on Cloudinary around the
-   eye and lower lid so they sit in the middle. The suite is
-   anchored on Dr. Silk and his team. */
-.frame--wide { aspect-ratio: 4 / 3; }
-.frame--team > img { object-position: 50% 60%; }
-
-/* Evaluation: the entropion page's photograph, its portrait crop moved
-   toward the left edge so Dr. Silk shows whole. Phones keep the landscape crop
-   from the mobile block above. */
-.frame--doctor > img { object-position: 10% 50%; }
-
-/* What is ectropion: the diagram is the entropion one turned to face
-   right, so from 60rem it takes the left column and the eye looks toward
-   the copy. Phones keep reading order: the copy, then the diagram. */
-@media (min-width: 60rem) {
-  .what-split .diagram-plain { order: -1; }
-}
-
-/* Recovery: the duo list without titles, each sentence level with the
-   locations' plum disc; on phones the calls follow the list. */
-.recovery-split .duo li { align-items: center; gap: var(--s-5); }
 @media (max-width: 59.99rem) {
-  .recovery__intro { display: contents; }
-  .recovery__calls { order: 1; }
+  .locations__intro { display: contents; }
+  .locations__calls { order: 1; }
+}
+@media (max-width: 47.99rem) {
+  .locations__calls { flex-direction: column; align-items: stretch; inline-size: 100%; }
+  .locations__calls .btn { inline-size: 100%; }
 }

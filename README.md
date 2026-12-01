@@ -22,9 +22,10 @@ call bar and every section pattern. Added for this page, at the end of
 
 - the hero tagline under the H1,
 - `.signs--six`, the symptoms list in two columns of three,
-- `.duo`, the two reasons in "Why Ectropion Causes Watery Eyes and Dry Eyes",
 - `.urgent__list`, the prompt-care signs with their lead-in line,
-- `.offices` / `.office-card`, the two offices in the locations section,
+- `.offices` / `.office-entry`, the two offices in the locations section,
+- `.disc-mark`, the white icon in a plum disc (locations and recovery),
+- `.duo`, short lists beside their marks (watery and dry, recovery),
 - `.compare--second`, the comparison with the plum column on ectropion.
 
 The hero photograph (`hero-face-1800.jpg`, and `hero-face-3000.jpg` from
@@ -64,6 +65,11 @@ These rules keep it measuring the same in both places:
   wrapper. Keep it inside `:where()` so no `!important` is needed.
 - No inline width patches in the field. If one seems needed, the fix belongs
   in these files.
+
+Tested inside a copy of the live silkvision.net page on 2026-12-01: staging
+and Drupal match element for element at 390, 768, 1440, 1920 and 2560.
+The theme also carries `.measure.is-in { color: var(--text-soft) }`; this
+page sets the same colour itself, so it does not depend on that rule.
 
 Before handing off, test the page inside a copy of a live Silk Vision page,
 at 390, 768, 1440, 1920 and 2560 wide. Staging alone won't show these

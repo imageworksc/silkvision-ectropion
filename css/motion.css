@@ -72,16 +72,6 @@
 }
 [data-anim="on"] [data-reveal].is-in { opacity: 1; transform: none; }
 
-/* Stagger a row of children without an inline style on each one. */
-.stagger > *:nth-child(1) { --d: 0ms; }
-.stagger > *:nth-child(2) { --d: 70ms; }
-.stagger > *:nth-child(3) { --d: 140ms; }
-.stagger > *:nth-child(4) { --d: 210ms; }
-.stagger > *:nth-child(5) { --d: 280ms; }
-.stagger > *:nth-child(6) { --d: 350ms; }
-.stagger > *:nth-child(7) { --d: 420ms; }
-.stagger > *:nth-child(8) { --d: 490ms; }
-
 /* --------------------------------------------------------------------------
    Reduced motion
    Everything above goes. Colour and tint changes stay, because they carry
