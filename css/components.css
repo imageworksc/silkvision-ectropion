@@ -938,6 +938,11 @@
 #sv-main .office-entry a { color: inherit; text-decoration: none; }
 #sv-main .office-entry a:hover { color: var(--plum-600); text-decoration: underline; text-underline-offset: 3px; }
 
+/* From 60rem the offices stand a little further from the copy than the
+   split's gutter alone puts them. */
+@media (min-width: 60rem) {
+  .locations .offices { padding-inline-start: var(--s-8); }
+}
 @media (max-width: 59.99rem) {
   .locations__intro { display: contents; }
   .locations__calls { order: 1; }
