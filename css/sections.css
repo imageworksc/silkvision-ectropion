@@ -496,6 +496,10 @@ strong.hl {
   html { font-size: max(62.5%, 100vw / 192); }
   .hero { background-image: url('../images/hero-face-3000.jpg'); }
 }
+/* 4K and 5K at 100% scaling: the hero is over 3000px wide. */
+@media (min-width: 200rem) {
+  .hero { background-image: url('../images/hero-face-4800.jpg'); }
+}
 
 /* --------------------------------------------------------------------------
    Text width — no line of reading text wider than 60% of the layout

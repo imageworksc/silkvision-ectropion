@@ -28,12 +28,12 @@ call bar and every section pattern. Added for this page, at the end of
 - `.duo`, short lists beside their marks (watery and dry, recovery),
 - `.compare--second`, the comparison with the plum column on ectropion.
 
-The hero photograph (`hero-face-1800.jpg`, and `hero-face-3000.jpg` from
-1920 wide) also comes from silkvision.net, so it differs from the entropion
-page's eye close-up.
+The hero photograph (`hero-face-1800.jpg`, `hero-face-3000.jpg` from 1920
+wide and `hero-face-4800.jpg` from 3200 wide) also comes from
+silkvision.net, so it differs from the entropion page's eye close-up.
 
-The evaluation keeps the entropion page's photograph (`dr-silk-patient.webp`),
-cropped to show more of Dr. Silk. The other two section photographs come
+The evaluation keeps the entropion page's photograph, served at full size
+(1400px) from the practice's Cloudinary, cropped to show more of Dr. Silk. The other two section photographs come
 from silkvision.net: `surgical-team.jpg` (Dr. Silk and his team in the
 surgical suite). What to expect uses the entropion page's hero photograph,
 the eye close-up, straight from Cloudinary. Both run landscape

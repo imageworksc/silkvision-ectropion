@@ -101,17 +101,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=99">
-<link rel="stylesheet" href="css/tokens.css?v=99">
-<link rel="stylesheet" href="css/base.css?v=99">
-<link rel="stylesheet" href="css/menu.css?v=99">
-<link rel="stylesheet" href="css/components.css?v=99">
-<link rel="stylesheet" href="css/sections.css?v=99">
-<link rel="stylesheet" href="css/type.css?v=99">
-<link rel="stylesheet" href="css/motion.css?v=99">
+<link rel="stylesheet" href="css/fonts.css?v=100">
+<link rel="stylesheet" href="css/tokens.css?v=100">
+<link rel="stylesheet" href="css/base.css?v=100">
+<link rel="stylesheet" href="css/menu.css?v=100">
+<link rel="stylesheet" href="css/components.css?v=100">
+<link rel="stylesheet" href="css/sections.css?v=100">
+<link rel="stylesheet" href="css/type.css?v=100">
+<link rel="stylesheet" href="css/motion.css?v=100">
 
-<script src="js/main.js?v=99" defer></script>
-<script src="js/menu.js?v=99" defer></script>
+<script src="js/main.js?v=100" defer></script>
+<script src="js/menu.js?v=100" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -542,7 +542,10 @@
       </div>
       <div class="stack" data-reveal>
         <figure class="frame frame--portrait frame--doctor frame--phone-wide full">
-          <img src="images/dr-silk-patient.webp" width="940" height="954" loading="lazy"
+          <img src="https://res.cloudinary.com/dsjbq35es/image/upload/f_auto,q_auto,w_960/v1779896047/drsilkimage_wfvli1.jpg"
+               srcset="https://res.cloudinary.com/dsjbq35es/image/upload/f_auto,q_auto,w_640/v1779896047/drsilkimage_wfvli1.jpg 640w, https://res.cloudinary.com/dsjbq35es/image/upload/f_auto,q_auto,w_960/v1779896047/drsilkimage_wfvli1.jpg 960w, https://res.cloudinary.com/dsjbq35es/image/upload/f_auto,q_auto,w_1400/v1779896047/drsilkimage_wfvli1.jpg 1400w"
+               sizes="(min-width: 120rem) 28vw, (min-width: 60rem) 46vw, 100vw"
+               width="1400" height="1200" loading="lazy"
                alt="Dr. Wesam Silk shaking hands with a smiling patient in an exam room.">
         </figure>
         <p class="fine fine--wide">This examination helps distinguish ectropion from dry eye disease, blocked tear ducts and other causes of persistent watering.</p>
@@ -593,7 +596,10 @@
         </div>
       </div>
       <figure class="frame frame--wide frame--team surgery-frame" data-reveal>
-        <img src="images/surgical-team.jpg" width="1400" height="1050" loading="lazy"
+        <img src="images/surgical-team.jpg"
+             srcset="images/surgical-team.jpg 1400w, images/surgical-team-2400.jpg 2400w"
+             sizes="(min-width: 120rem) 28vw, (min-width: 60rem) 46vw, 100vw"
+             width="1400" height="1050" loading="lazy"
              alt="Dr. Wesam Silk and two Silk Vision team members standing in the practice's surgical suite.">
       </figure>
     </div>
@@ -683,7 +689,7 @@
       </div>
 
       <div class="profile full" data-reveal>
-        <img class="profile__photo" src="images/dr-silk-400.jpg" srcset="images/dr-silk-200.jpg 200w, images/dr-silk-400.jpg 400w" sizes="10rem" width="400" height="400" loading="lazy" alt="Wesam Silk, M.D.">
+        <img class="profile__photo" src="images/dr-silk-400.jpg" srcset="images/dr-silk-200.jpg 200w, images/dr-silk-400.jpg 400w" sizes="(min-width: 120rem) 8vw, 152px" width="400" height="400" loading="lazy" alt="Wesam Silk, M.D.">
         <div class="profile__who">
           <span class="kicker">Your Surgeon</span>
           <h3>Wesam Silk, M.D.</h3>
