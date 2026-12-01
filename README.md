@@ -1,0 +1,66 @@
+# Silk Vision — Ectropion page (staging)
+
+The ectropion treatment page, built on the entropion page's design so the two
+eyelid-condition pages match. The copy is the brief's website content, word
+for word, from "Ectropion Treatment in Northern Virginia" to the closing call.
+
+Staging URL: https://imageworksc.github.io/silkvision-ectropion/
+Live URL (planned): https://www.silkvision.net/ectropion-treatment-northern-virginia
+
+## Structure
+
+```
+index.html
+css/   fonts → tokens → base → components → sections → type → motion
+js/main.js
+fonts/  images/  favicons  .nojekyll
+```
+
+Shared with the entropion page: the CSS and JS, the header, footer, sticky
+call bar and every section pattern. Added for this page, at the end of
+`css/components.css` ("The ectropion set"):
+
+- the hero tagline under the H1,
+- `.signs--six`, the symptoms list in two columns of three,
+- `.duo`, the two reasons in "Why Ectropion Causes Watery Eyes and Dry Eyes",
+- `.urgent--plain`, the prompt-care band without a list of signs,
+- `.offices`, the two offices in the locations section,
+- `.compare--second`, the comparison with the plum column on ectropion.
+
+`images/ectropion-diagram.webp` is the entropion diagram with the lower lid
+turned outward and the labels and title changed to match.
+
+The JSON-LD is the brief's schema. The FAQ answers in it match the page word
+for word; keep them in step.
+
+## Running inside Drupal
+
+The live page sits in a field of the silkvision.net theme, not on its own.
+These rules keep it measuring the same in both places:
+
+- `1rem = 10px`. The theme sets `html { font-size: 62.5% }`, and `base.css`
+  sets the same value, so staging matches. Media queries stay on the
+  browser's 16px, so `48rem` in a query still means 768px.
+- The page wrapper is `#sv-main`. Never use `id="main"` or the class
+  `section`: the theme caps both at 1000px.
+- `#sv-main` clears floats. The theme's main menu hangs 4px below the header
+  and would otherwise narrow the hero.
+- Anything the page adds to the field needs the `html-wrapper` class, or the
+  theme recolours its links. `main` and `.sticky-cta` both carry it.
+- Element-level rules are scoped with `:where(.field-html-code)`, so they
+  don't reach the site's header and footer. `index.html` has the same
+  wrapper. Keep it inside `:where()` so no `!important` is needed.
+- No inline width patches in the field. If one seems needed, the fix belongs
+  in these files.
+
+Before handing off, test the page inside a copy of a live Silk Vision page,
+at 390, 768, 1440, 1920 and 2560 wide. Staging alone won't show these
+conflicts.
+
+## Pending
+
+- [ ] Add the page to the menu: Procedures & Services → Eyelid Conditions →
+      Ectropion Treatment, beside Entropion Treatment.
+- [ ] Upload the section photos to Cloudinary (`dsjbq35es`) and swap the
+      local `images/*` paths, including `og:image`.
+- [ ] Remove `<meta name="robots" content="noindex, nofollow">` at go-live.

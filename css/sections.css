@@ -1,0 +1,516 @@
+/* ==========================================================================
+   Sections — the entropion page, on the Ziplyft starter
+   The page's own layouts. The closing band and the footer are carried over
+   unchanged from the office-based surgery page, so the two pages end the
+   same way.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero
+   The office-based surgery page's construction: the photograph as the
+   background, one flat navy scrim over all of it, the copy on top. The
+   scrim is the shared --fill-scrim (.78). Its worst case does not depend
+   on the photograph: over a pure-white pixel it leaves white type at 8.1:1
+   and the 80%-white intro at 5.9:1, the same figures as that page.
+
+   Slimmer than that page's hero: no minimum height, just the band's own
+   padding around four lines of copy and the buttons.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: var(--s-9);
+  /* A close view of an eye and its lower lid — the part of the face the
+     page is about — mirrored on Cloudinary (a_hflip) so the eye sits on the
+     right, clear of the copy, and anchored on it as the band widens. */
+  background: var(--ink-800) url('https://res.cloudinary.com/dsjbq35es/image/upload/a_hflip,f_auto,q_auto,w_1800/v1789670206/shutterstock_2587017403_xznaag.jpg') 72% 38% / cover no-repeat;
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (min-width: 60rem) { .hero { padding-block: var(--s-10); } }
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill-scrim);
+}
+
+/* A step down from --t-h1 (32 → 62) and from 800 to 700: across the full
+   shell the 62px line read as a banner rather than a title, and 800 on top
+   of that made it the loudest thing on the page by some distance. */
+.hero h1 {
+  color: var(--white);
+  /* Two lines: capped in em so the break follows the size, and h1's
+     text-wrap: balance splits it evenly. */
+  max-width: 14em;
+  font-size: clamp(3.4rem, 2.4vw + 2rem, 4.4rem);  /* 34 → 44: phones read it first */
+  font-weight: 700;
+}
+.hero .lead { color: var(--pale-200); max-width: none; }
+.hero-intro { color: var(--on-dark-soft); max-width: 62ch; }
+
+/* --------------------------------------------------------------------------
+   Section heads — a heading and the paragraph under it
+   -------------------------------------------------------------------------- */
+
+.head { gap: var(--s-4); }
+.head .lead { max-width: 52ch; }
+
+/* Running copy in a column: paragraphs spaced, the first one a step up. */
+.prose { display: grid; gap: var(--s-4); }
+.prose p { color: var(--text-soft); }
+.prose strong { color: var(--heading); font-weight: 600; }
+/* The first paragraph takes the page's .lead treatment, not a size of its own. */
+.prose .first { font-size: var(--t-lead); line-height: 1.5; color: var(--text-soft); }
+
+/* --------------------------------------------------------------------------
+   FAQ — the heading holds still while the questions scroll past it
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 60rem) {
+  .faq-split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .faq-head { position: sticky; inset-block-start: calc(var(--s-11) + var(--s-2)); }
+}
+
+/* --------------------------------------------------------------------------
+   Closing call
+   -------------------------------------------------------------------------- */
+
+/* Both paragraphs take the page's description size (.lead), and are capped
+   so each sets in exactly two lines on a desktop screen: 72ch was the
+   narrowest that held two lines at every width measured, 74 leaves a margin
+   and stays inside the 75-character measure. Phones wrap them further, as
+   they must. */
+.closing .lead { max-width: 74ch; }
+.closing .cluster { justify-content: center; }
+
+/* --------------------------------------------------------------------------
+   Footer
+   One element, two bars: contact above, legal below.
+
+   The footer runs its own type scale, smaller than the page's. Body copy
+   upstairs holds a 16px floor because the reader is usually past sixty;
+   down here the content is contact details and legal, which is reference
+   material rather than reading, and at page sizes it shouted.
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  /* Darker than the dark bands, so the footer reads as the end of the page
+     rather than as one more band. */
+  background: var(--ink-900);
+  color: rgb(255 255 255 / .6);
+  font-size: 1.4rem;                /* 14px */
+  line-height: 1.6;
+  --heading: var(--white);
+  --hairline: rgb(255 255 255 / .1);
+}
+.site-footer a { color: rgb(255 255 255 / .72); }
+.site-footer a:hover { color: var(--white); }
+
+.footer-main {
+  display: grid;
+  gap: var(--s-7);
+  padding-block: var(--s-8) var(--s-7);
+}
+@media (min-width: 60rem) {
+  .footer-main {
+    grid-template-columns: minmax(16rem, .8fr) 3fr;
+    gap: var(--s-8);
+  }
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+.footer-brand img { inline-size: 15.2rem; block-size: auto; }
+
+.footer-offices {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(15.2rem, 100%), 1fr));
+}
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .footer-offices { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 75rem) {
+  .footer-offices { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* A tracked label, not a heading with a rule under it. The border under
+   every column was four horizontal lines fighting the four addresses. */
+.office h3 {
+  font-size: 1.1rem;               /* 11px */
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / .42);
+  margin-block-end: var(--s-2);
+}
+.office p { font-size: 1.4rem; color: rgb(255 255 255 / .78); }
+
+.office a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);        /* a standalone target, not a word in a sentence */
+  font-size: 1.3rem;               /* 13px */
+  color: rgb(255 255 255 / .55);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.office a:not(.btn):hover { color: var(--white); }
+
+/* Now the last line of the opening-hours block rather than a thing under the
+   logo: when you can reach them is the question the number answers.
+
+   Written as .office a.footer-phone, and placed after the rule it has to
+   beat. `.office a:not(.btn)` is (0,2,1); a lone class is (0,2,0) and loses,
+   which handed the number the office links' 13px, 55% white and underline.
+   It is the one thing in this footer somebody might need in a hurry, so it
+   keeps its own treatment. */
+.office a.footer-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  margin-block-start: var(--s-1);
+  font-size: 1.5rem;               /* 15px */
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+}
+.footer-phone .ico { inline-size: 1.6rem; block-size: 1.6rem; color: rgb(255 255 255 / .45); }
+
+/* The legal bar, centred. It is the one block on the page with no reading
+   order to protect — a disclaimer, a copyright line and two links — so
+   ranging it left only made it look like the start of a column that never
+   arrived.
+
+   max-width:none is still the point of the disclaimer: p carries the 62ch
+   measure by default, which left it stopping halfway across. It stops at the
+   shell's gutters like everything else. */
+.footer-legal {
+  border-block-start: 1px solid var(--hairline);
+  padding-block: var(--s-5) var(--s-6);
+  text-align: center;
+}
+/* The bar stays full width — border, padding and centring are unchanged —
+   but the text inside it stops at 75ch. It was setting 97 characters to the
+   line, which is past the point where the eye reliably finds the start of
+   the next one. Full width was the ask; 97ch was a side effect of it. */
+.footer-disclaimer {
+  max-width: 75ch;
+  margin-inline: auto;
+  font-size: 1.2rem;                 /* 12px */
+  line-height: 1.65;
+  color: rgb(255 255 255 / .38);
+  text-wrap: pretty;
+}
+/* justify-content, not just text-align: these are flex items, and text-align
+   on the parent does not place them. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--s-5);
+  margin-block-start: var(--s-2);
+}
+.footer-meta p {
+  max-width: none;
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / .38);
+}
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / .5);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* On the navy bands the lead and the running copy both step up a tone.
+   --text-soft re-points to 62% white there, which is right for a label and
+   too faint for a paragraph somebody past sixty has to read. */
+.band--deep .lead { color: var(--pale-200); }
+:is(.band--deep, .card-deep) .prose p { color: var(--on-dark-soft); }
+:is(.band--deep, .card-deep) .prose .first { color: var(--white); }
+.band--deep p { color: var(--on-dark-soft); }
+
+/* ==========================================================================
+   Shared helpers — the measure, the tracked label
+   ========================================================================== */
+
+.measure { max-width: var(--measure); }
+
+/* A small tracked label over a row — the table's group label, reused. */
+.kicker {
+  display: block;
+  font-family: var(--font);
+  font-size: var(--t-xs);
+  font-weight: 800;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--plum-600);
+}
+.band--deep .kicker { color: var(--cyan-300); }
+
+/* --------------------------------------------------------------------------
+   Tint band — the pale blue ground
+   -------------------------------------------------------------------------- */
+
+.band--tint { background: var(--pale-100); }
+
+/* --------------------------------------------------------------------------
+   Physician — a profile card
+   --------------------------------------------------------------------------
+   The card is the dark band's card: 5% white, the band's hairline. The
+   portrait sits in a white ring. From 64rem the card is one row —
+   portrait, who he is, his two figures — divided by hairlines.
+   -------------------------------------------------------------------------- */
+
+.profile {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--r-lg);
+  background: rgb(255 255 255 / .05);
+  border: 1px solid var(--hairline-dark);
+}
+.profile__photo {
+  inline-size: 12.8rem;
+  block-size: 12.8rem;
+  border-radius: var(--r-pill);
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--white), 0 0 0 9px rgb(255 255 255 / .12);
+}
+.profile__who { display: grid; gap: var(--s-2); }
+.profile__who h3 { font-size: var(--t-h3); color: var(--white); }
+.profile__who p { color: var(--on-dark-soft); }
+/* The same fade on the navy band: the band's cyan label at 60%. */
+.profile__who .kicker { color: rgb(108 197 240 / .6); font-weight: 600; }
+
+.profile__stats { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); margin: 0; }
+.profile__stats > div { display: grid; gap: var(--s-1); }
+.profile__stats dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  color: var(--white);
+}
+.profile__stats dt {
+  font-size: var(--t-copy);
+  line-height: var(--lh-copy);
+  color: var(--on-dark-soft);
+}
+
+@media (min-width: 48rem) {
+  .profile { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s-6); padding: var(--s-6) var(--s-7); }
+  .profile__photo { inline-size: 15.2rem; block-size: 15.2rem; min-inline-size: 15.2rem; }
+  .profile__stats { grid-column: 1 / -1; justify-self: stretch; flex-wrap: nowrap; gap: 0; padding-block-start: var(--s-5); border-block-start: 1px solid var(--hairline-dark); }
+  .profile__stats dt { white-space: nowrap; }
+  .profile__stats > div + div { margin-inline-start: var(--s-6); padding-inline-start: var(--s-6); border-inline-start: 1px solid var(--hairline-dark); }
+}
+@media (min-width: 80rem) {
+  .profile { grid-template-columns: auto 1fr auto; }
+  .profile__stats { grid-column: auto; padding-block-start: 0; border-block-start: 0; padding-inline-start: var(--s-6); border-inline-start: 1px solid var(--hairline-dark); }
+}
+
+/* --------------------------------------------------------------------------
+   Muted accent on navy
+   The page's light blue with most of its saturation taken out — the accent
+   on the navy bands (≈ 7:1 on the navy), shared by the at-a-glance numbers
+   and the ruled lists' dots.
+   -------------------------------------------------------------------------- */
+
+:root { --sky-muted: #93b6cf; }
+
+/* --------------------------------------------------------------------------
+   Candidacy — seven reasons on hairlines
+   --------------------------------------------------------------------------
+   Was a white panel holding tick badges: a box inside the band, a circle
+   inside the box. Now the band is the only ground. The plum lead-in opens
+   the list, and each reason is one ruled line with
+   the tick drawn bare beside it.
+   -------------------------------------------------------------------------- */
+
+.fit { display: grid; gap: var(--s-5); }
+.fit__lead { color: var(--plum-600); }
+.fit__list { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--hairline); }
+.fit__list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--hairline);
+  color: var(--text-soft);   /* the lead paragraph's colour */
+}
+
+@media (min-width: 48rem) {
+  .fit__list {
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s-8);
+    border-block-start: 0;
+  }
+  /* Each column opens on its own rule. */
+  .fit__list li:nth-child(1), .fit__list li:nth-child(5) { border-block-start: 1px solid var(--hairline); }
+}
+
+/* --------------------------------------------------------------------------
+   Bare icons — the set drawn on its own, no well, no ring, no fill. In the
+   redesigned sections an icon labels the line beside it; a box around it
+   only made each one a small button that did nothing.
+   -------------------------------------------------------------------------- */
+
+.bare {
+  inline-size: 3.6rem;
+  block-size: 3.6rem;
+  flex: none;
+  color: var(--plum-600);
+  stroke-width: 1.6;
+}
+:is(.band--deep, .card-deep) .bare { color: var(--cyan-300); }
+
+/* ==========================================================================
+   Highlight — the marker stroke from the entropion page
+   ==========================================================================
+   One phrase per paragraph, the claim the paragraph exists to make, set a
+   weight up over a lilac stroke across the lower half of the letters.
+
+   The entropion page draws the stroke with linear-gradient(transparent 60%,
+   lilac 60%). Here the fill is one colour at both ends — linear-gradient(c, c)
+   is only the syntax CSS requires for a sized block of colour; it paints a
+   flat bar with no ramp, which is what decision 14 rules out. The bar is
+   sized to the lower 45% of the line box and anchored at the bottom, and
+   box-decoration-break repeats it on every line the phrase wraps to.
+
+   The text is the brand navy, not the heading blue. Blue words with a line
+   under them read as a link, and somebody would click them.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --hl-mark: rgb(220 180 220 / .62);       /* the entropion page's lilac */
+  --hl-mark-dark: rgb(200 140 200 / .5);  /* its value on a dark band */
+}
+
+strong.hl {
+  font-weight: 600;
+  color: var(--ink-700);
+  padding-inline: .08em;
+  background: linear-gradient(var(--hl-mark), var(--hl-mark)) 0 88% / 100% .5em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(.band--deep, .hero, .band--plum, .card-deep) strong.hl {
+  color: var(--white);
+  background-image: linear-gradient(var(--hl-mark-dark), var(--hl-mark-dark));
+}
+
+/* ==========================================================================
+   Plum band — the entropion page's trust-band colour, for slim bands
+   ==========================================================================
+   --plum-700 is #5C005C, the same value as that page's --purple-dark. A
+   dark ground, so it takes the same contract as .band--deep: the semantic
+   tokens re-point once and every child follows. Measured against it: white
+   15.6:1, 80% white 10.8:1, the 62% labels 5.2:1.
+   -------------------------------------------------------------------------- */
+
+.band--plum {
+  background: var(--plum-700);
+  color: var(--on-dark-soft);
+  --text: var(--on-dark-soft);
+  --text-soft: var(--on-dark-soft);
+  --text-faint: var(--on-dark-faint);
+  --heading: var(--white);
+  --hairline: var(--hairline-dark);
+}
+.band--plum :is(h1, h2, h3, h4) { color: var(--white); }
+.band--plum .lead { color: var(--plum-100); }
+.band--plum .kicker { color: var(--plum-100); }
+.band--plum .bare { color: var(--plum-100); }
+.band--plum :where(a, button, [tabindex]):focus-visible { outline-color: var(--white); }
+
+/* The solid button would be plum on plum. Inverted: white, plum label. */
+.btn--invert { background: var(--white); color: var(--plum-700); }
+.btn--invert:hover { background: var(--plum-100); }
+
+/* --------------------------------------------------------------------------
+   Section titles — two lines when long
+   --------------------------------------------------------------------------
+   From 48rem a section title is held to 60% of the content width. One that
+   is longer than that breaks — and text-wrap: balance splits it into two
+   even lines rather than a long line and a stub. Short titles are
+   untouched. Titles set in a column of their own already sit inside it.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+  #sv-main h2 {
+    max-inline-size: calc((min(100vw, var(--shell)) - var(--gutter) * 2) * .6);
+    text-wrap: balance;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phones — full-width buttons keep their label on one line
+   --------------------------------------------------------------------------
+   At the desktop's 48px a side, "Schedule a consultation" and "Compare your
+   options with Dr. Silk" broke in two inside a 350px button, and the broken
+   label took the whole width and shoved the arrow against the edge. */
+
+/* One line, always: less padding, no wrapping, and the four labels that
+   cannot fit a 320px phone at 16px swap to a shorter wording. */
+.lbl-short { display: none; }
+@media (max-width: 47.99rem) {
+  .btn { padding-inline: var(--s-4); gap: var(--s-2); white-space: nowrap; letter-spacing: 0; }
+  .lbl-full { display: none; }
+  .lbl-short { display: inline; }
+  .sticky-cta { grid-template-columns: 3fr 2fr; }
+  .sticky-cta a { white-space: nowrap; }
+}
+
+/* ==========================================================================
+   Large screens — the page grows with the screen past 1920
+   ==========================================================================
+   Every measure on the page is in rem, so letting the root size follow the
+   viewport past 120rem scales the whole layout as one: a 4K or 5K screen at
+   1x sees the 1920 page, larger and sharper, instead of a 1248px column
+   floating in a field of white. max() keeps a reader's own larger default. */
+
+@media (min-width: 120rem) {
+  html { font-size: max(62.5%, 100vw / 192); }
+  .hero { background-image: url('https://res.cloudinary.com/dsjbq35es/image/upload/a_hflip,f_auto,q_auto,c_limit,w_3600/v1789670206/shutterstock_2587017403_xznaag.jpg'); }
+}
+
+/* --------------------------------------------------------------------------
+   Text width — no line of reading text wider than 60% of the layout
+   --------------------------------------------------------------------------
+   The same cap the section titles take above, applied to every text block
+   in #sv-main from one place: paragraphs, the one-sentence leads that were
+   set to max-width:none, the hero's intro, the closing lines and the
+   caveat's list. The 62ch measure still wins where it is the narrower.
+   Short .lead paragraphs keep their own tighter 34ch/52ch caps. The
+   surgeon strip is exempt: it is a label, and it is asked to hold one line.
+   -------------------------------------------------------------------------- */
+
+:root { --text-max: calc((min(100vw, var(--shell)) - var(--gutter) * 2) * .6); }
+
+@media (min-width: 48rem) {
+  #sv-main :is(p:not(.lead, .trust), .lead--wide, .hero .lead, .closing .lead) {
+    max-width: min(var(--measure), var(--text-max));
+  }
+}
