@@ -31,10 +31,11 @@ The hero photograph (`hero-face-1800.jpg`, and `hero-face-3000.jpg` from
 1920 wide) also comes from silkvision.net, so it differs from the entropion
 page's eye close-up.
 
-The three section photographs come from silkvision.net and differ from the
-entropion page's: `eyelid-exam.jpg` (evaluation), `surgical-team.jpg`
-(Dr. Silk and his team in the surgical suite) and `consultation-desk.jpg`
-(what to expect). They run landscape here (`.frame--wide`, 4:3).
+The evaluation keeps the entropion page's photograph (`dr-silk-patient.webp`),
+cropped to show more of Dr. Silk. The other two section photographs come
+from silkvision.net: `surgical-team.jpg` (Dr. Silk and his team in the
+surgical suite) and `consultation-desk.jpg` (what to expect). They run
+landscape (`.frame--wide`, 4:3).
 
 `images/ectropion-diagram.webp` is the entropion diagram with the lower lid
 turned outward and the labels and title changed to match.
