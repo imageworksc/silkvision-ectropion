@@ -771,6 +771,13 @@
 .frame--team > img { object-position: 50% 60%; }
 
 /* --------------------------------------------------------------------------
+   When repair may be recommended — a slim band, the reasons a step closer
+   together than in the other ticked lists.
+   -------------------------------------------------------------------------- */
+
+.surgery .fit__list li { padding-block: var(--s-3); }
+
+/* --------------------------------------------------------------------------
    Recovery — two columns: the title, the lead and the calls; the duo,
    each sentence level with its plum disc. Phones: the calls come last.
    -------------------------------------------------------------------------- */
