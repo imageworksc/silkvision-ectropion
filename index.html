@@ -101,15 +101,15 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-face-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=86">
-<link rel="stylesheet" href="css/tokens.css?v=86">
-<link rel="stylesheet" href="css/base.css?v=86">
-<link rel="stylesheet" href="css/components.css?v=86">
-<link rel="stylesheet" href="css/sections.css?v=86">
-<link rel="stylesheet" href="css/type.css?v=86">
-<link rel="stylesheet" href="css/motion.css?v=86">
+<link rel="stylesheet" href="css/fonts.css?v=87">
+<link rel="stylesheet" href="css/tokens.css?v=87">
+<link rel="stylesheet" href="css/base.css?v=87">
+<link rel="stylesheet" href="css/components.css?v=87">
+<link rel="stylesheet" href="css/sections.css?v=87">
+<link rel="stylesheet" href="css/type.css?v=87">
+<link rel="stylesheet" href="css/motion.css?v=87">
 
-<script src="js/main.js?v=86" defer></script>
+<script src="js/main.js?v=87" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -261,14 +261,15 @@
   </section>
 
   <!-- ===== WATERY AND DRY — the brief's order: the title and description,
-       the two reasons side by side beneath it, each beside its mark, then
-       the line that ties them together ================================== -->
+       the line that ties them together, then the two reasons side by side,
+       each beside its mark ============================================= -->
   <section class="band band--tint band--slim" aria-labelledby="watery-title">
     <div class="wrap stack stack--loose">
       <div class="stack head" data-reveal>
         <h2 id="watery-title">Why Ectropion Causes Watery Eyes and Dry Eyes</h2>
         <p class="lead lead--wide">If your eyes water constantly but still feel dry, your eyelid position may be part of the problem.</p>
       </div>
+      <p class="caveat measure" data-reveal>These problems can occur together, which is why <strong class="hl">treating dry eye symptoms alone may not resolve excessive watering</strong>.</p>
       <ul class="duo duo--row full" data-reveal>
         <li>
           <svg class="ico signs__ico" aria-hidden="true"><use href="#i-tearing"/></svg>
@@ -285,7 +286,6 @@
           </div>
         </li>
       </ul>
-      <p class="caveat measure" data-reveal>These problems can occur together, which is why <strong class="hl">treating dry eye symptoms alone may not resolve excessive watering</strong>.</p>
     </div>
   </section>
 
