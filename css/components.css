@@ -884,12 +884,11 @@
   .diagram-plain img { margin-block: -4% -8%; }
 }
 
-/* Two section photographs from silkvision.net run landscape (4:3) on this
-   page: the surgical suite is a group photograph that a portrait crop
-   would cut, and the consultation is wide. Each crop anchored on its
-   subject: the doctor and patient together, Dr. Silk and his team. */
+/* Two section photographs run landscape (4:3) on this page: the surgical
+   suite, a group photograph a portrait crop would cut, and the eye
+   close-up from the entropion hero, which is 4:3 already. The suite is
+   anchored on Dr. Silk and his team. */
 .frame--wide { aspect-ratio: 4 / 3; }
-.frame--consult > img { object-position: 72% 50%; }
 .frame--team > img { object-position: 50% 60%; }
 
 /* Evaluation: the entropion page's photograph, its portrait crop moved

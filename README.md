@@ -34,8 +34,9 @@ page's eye close-up.
 The evaluation keeps the entropion page's photograph (`dr-silk-patient.webp`),
 cropped to show more of Dr. Silk. The other two section photographs come
 from silkvision.net: `surgical-team.jpg` (Dr. Silk and his team in the
-surgical suite) and `consultation-desk.jpg` (what to expect). They run
-landscape (`.frame--wide`, 4:3).
+surgical suite). What to expect uses the entropion page's hero photograph,
+the eye close-up, straight from Cloudinary. Both run landscape
+(`.frame--wide`, 4:3).
 
 `images/ectropion-diagram.webp` is the entropion diagram with the lower lid
 turned outward and the labels and title changed to match.
