@@ -779,6 +779,10 @@
    Phones: one under the other, a hairline between.
    -------------------------------------------------------------------------- */
 
+/* On desktop the lead under the title stays on one line, as asked. */
+@media (min-width: 64rem) {
+  #sv-main .lead--one-line { max-width: none; white-space: nowrap; }
+}
 .trio { display: grid; }
 .trio li { display: grid; gap: var(--s-4); align-content: start; padding-block: var(--s-6); }
 .trio li:first-child { padding-block-start: 0; }
