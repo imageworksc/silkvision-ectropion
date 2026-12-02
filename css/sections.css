@@ -7,8 +7,11 @@
 
 /* --------------------------------------------------------------------------
    Hero
-   A plain deep-navy band, the copy on top: white titles and the
-   80%-white intro read well above AA on it.
+   The office-based surgery page's construction: the photograph as the
+   background, one flat navy scrim over all of it, the copy on top. The
+   scrim is the shared --fill-scrim (.78). Its worst case does not depend
+   on the photograph: over a pure-white pixel it leaves white type at 8.1:1
+   and the 80%-white intro at 5.9:1, the same figures as that page.
 
    Slimmer than that page's hero: no minimum height, just the band's own
    padding around four lines of copy and the buttons.
@@ -19,13 +22,35 @@
   display: flex;
   align-items: center;
   padding-block: var(--s-9);
-  /* A plain band in the practice's deep navy, one step darker than the
-     surgeon line under it, so the two still read as separate bands. */
-  background: var(--ink-800);
+  /* The practice's own photograph: Silk Vision scrubs in the foreground,
+     a surgeon in cap and mask on the right, clear of the copy. Wide
+     (2.35:1), so it fills the band with little crop. [PENDING: move to
+     Cloudinary with the section photos.] */
+  background: var(--ink-800) url('../images/hero-team-1800.jpg') 70% 40% / cover no-repeat;
   overflow: hidden;
   isolation: isolate;
 }
 @media (min-width: 60rem) { .hero { padding-block: var(--s-10); } }
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Phones: the copy covers the whole band, so the scrim is even. */
+  background: var(--fill-scrim);
+}
+/* From 48rem the copy sits on the left over the busiest part of the
+   photograph (the embroidered logo), so the scrim deepens behind it and eases off to the right, where the surgeon shows. */
+@media (min-width: 48rem) {
+  .hero::before {
+    background: linear-gradient(90deg,
+      rgb(1 34 58 / .88) 0%,
+      rgb(1 34 58 / .84) 52%,
+      rgb(1 34 58 / .62) 74%,
+      rgb(1 34 58 / .42) 100%);
+  }
+}
 
 /* A step down from --t-h1 (32 → 62) and from 800 to 700: across the full
    shell the 62px line read as a banner rather than a title, and 800 on top
@@ -481,6 +506,11 @@ strong.hl {
 
 @media (min-width: 120rem) {
   html { font-size: max(62.5%, 100vw / 192); }
+  .hero { background-image: url('../images/hero-team-3000.jpg'); }
+}
+/* 4K and 5K at 100% scaling: the hero is over 3000px wide. */
+@media (min-width: 200rem) {
+  .hero { background-image: url('../images/hero-team-4375.jpg'); }
 }
 
 /* --------------------------------------------------------------------------
