@@ -36,8 +36,8 @@ The evaluation keeps the entropion page's photograph, served at full size
 (1400px) from the practice's Cloudinary, cropped to show more of Dr. Silk.
 The other two section photographs come from silkvision.net:
 `surgical-team.jpg` (Dr. Silk and his team in the surgical suite) and
-`eye-patch.jpg` (what to expect: a patient with an eye patch after
-surgery). Both run landscape (`.frame--wide`, 4:3), with 2400px sources
+`eye-patch.jpg` (what to expect: a close crop of a patient with an eye
+patch after surgery). Both run landscape (`.frame--wide`, 4:3), with 2400px sources
 for large screens.
 
 `images/ectropion-diagram-v2.webp` is the entropion diagram with the lower
