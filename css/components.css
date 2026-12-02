@@ -624,11 +624,6 @@
   .frame--doctor.frame--phone-wide > img { object-position: 40% 8%; }
 }
 
-/* When surgery may be recommended: the photo is second in the markup so
-   phones read the title first; from 60rem it goes back to the left. */
-@media (min-width: 60rem) {
-  .surgery-frame { order: -1; }
-}
 
 @media (max-width: 47.99rem) {
   /* The diagram's own canvas carries a wide white margin; trim it, a
@@ -771,8 +766,9 @@
 .frame--team > img { object-position: 50% 60%; }
 
 /* --------------------------------------------------------------------------
-   When repair may be recommended — a slim band, the reasons a step closer
-   together than in the other ticked lists.
+   When repair may be recommended — a slim band, the copy on the left and
+   the suite on the right, the reasons a step closer together than in the
+   other ticked lists.
    -------------------------------------------------------------------------- */
 
 .surgery .fit__list li { padding-block: var(--s-3); }
