@@ -25,7 +25,8 @@ call bar and every section pattern. Added for this page, at the end of
 - `.urgent__list`, the prompt-care signs with their lead-in line,
 - `.offices` / `.office-entry`, the two offices in the locations section,
 - `.disc-mark`, the white icon in a plum disc (locations and recovery),
-- `.duo`, short lists beside their marks (watery and dry, recovery),
+- `.duo`, short lists beside their marks (watery and dry),
+- `.trio`, the three recovery paragraphs side by side under their discs,
 - `.compare--second`, the comparison with the plum column on ectropion.
 
 The hero photograph (`hero-face-1800.jpg`, `hero-face-3000.jpg` from 1920

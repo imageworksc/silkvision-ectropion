@@ -704,8 +704,8 @@
 
 /* --------------------------------------------------------------------------
    Duo — a short list of statements, each beside its mark, a hairline
-   between. Watery and dry uses it with titles and side by side from 48rem
-   (.duo--row); recovery uses it stacked, without titles.
+   between. Watery and dry uses it with titles, side by side from 48rem
+   (.duo--row).
    -------------------------------------------------------------------------- */
 
 .duo { display: grid; }
@@ -774,14 +774,21 @@
 .surgery .fit__list li { padding-block: var(--s-3); }
 
 /* --------------------------------------------------------------------------
-   Recovery — two columns: the title, the lead and the calls; the duo,
-   each sentence level with its plum disc. Phones: the calls come last.
+   Recovery — the title, then the three paragraphs side by side from 48rem,
+   each under its plum disc, a hairline between them; the calls after.
+   Phones: one under the other, a hairline between.
    -------------------------------------------------------------------------- */
 
-.recovery-split .duo li { align-items: center; gap: var(--s-5); }
-@media (max-width: 59.99rem) {
-  .recovery__intro { display: contents; }
-  .recovery__calls { order: 1; }
+.trio { display: grid; }
+.trio li { display: grid; gap: var(--s-4); align-content: start; padding-block: var(--s-6); }
+.trio li:first-child { padding-block-start: 0; }
+.trio li:last-child { padding-block-end: 0; }
+.trio li + li { border-block-start: 1px solid var(--hairline); }
+#sv-main .trio p { max-width: none; color: var(--text-soft); }
+@media (min-width: 48rem) {
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-8); }
+  .trio li { padding-block: 0; }
+  .trio li + li { padding-inline-start: var(--s-8); border-block-start: 0; border-inline-start: 1px solid var(--hairline); }
 }
 
 /* --------------------------------------------------------------------------
