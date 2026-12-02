@@ -33,11 +33,12 @@ wide and `hero-face-4800.jpg` from 3200 wide) also comes from
 silkvision.net, so it differs from the entropion page's eye close-up.
 
 The evaluation keeps the entropion page's photograph, served at full size
-(1400px) from the practice's Cloudinary, cropped to show more of Dr. Silk. The other two section photographs come
-from silkvision.net: `surgical-team.jpg` (Dr. Silk and his team in the
-surgical suite). What to expect uses the entropion page's hero photograph,
-the eye close-up, straight from Cloudinary. Both run landscape
-(`.frame--wide`, 4:3).
+(1400px) from the practice's Cloudinary, cropped to show more of Dr. Silk.
+The other two section photographs come from silkvision.net:
+`surgical-team.jpg` (Dr. Silk and his team in the surgical suite) and
+`eye-patch.jpg` (what to expect: a patient with an eye patch after
+surgery). Both run landscape (`.frame--wide`, 4:3), with 2400px sources
+for large screens.
 
 `images/ectropion-diagram-v2.webp` is the entropion diagram with the lower
 lid turned outward, mirrored to face right, its labels on the right and the
