@@ -22,11 +22,11 @@
   display: flex;
   align-items: center;
   padding-block: var(--s-9);
-  /* From silkvision.net: a woman lowering her lower lid to put in eye
-     drops, the watery, irritated eye the hero speaks to. Cropped close, the
-     eye and lid on the right, clear of the copy. [PENDING: move to
+  /* The practice's own photograph: Silk Vision scrubs in the foreground,
+     a surgeon in cap and mask on the right, clear of the copy. Wide
+     (2.35:1), so it fills the band with little crop. [PENDING: move to
      Cloudinary with the section photos.] */
-  background: var(--ink-800) url('../images/hero-drops-1800.jpg') 72% 45% / cover no-repeat;
+  background: var(--ink-800) url('../images/hero-team-1800.jpg') 70% 40% / cover no-repeat;
   overflow: hidden;
   isolation: isolate;
 }
@@ -494,11 +494,11 @@ strong.hl {
 
 @media (min-width: 120rem) {
   html { font-size: max(62.5%, 100vw / 192); }
-  .hero { background-image: url('../images/hero-drops-3000.jpg'); }
+  .hero { background-image: url('../images/hero-team-3000.jpg'); }
 }
 /* 4K and 5K at 100% scaling: the hero is over 3000px wide. */
 @media (min-width: 200rem) {
-  .hero { background-image: url('../images/hero-drops-4400.jpg'); }
+  .hero { background-image: url('../images/hero-team-4375.jpg'); }
 }
 
 /* --------------------------------------------------------------------------

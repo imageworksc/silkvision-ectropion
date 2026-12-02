@@ -757,13 +757,14 @@
    crop moved toward the left edge so Dr. Silk shows whole (phones keep
    the landscape crop from the mobile block above). The surgical suite
    and the patient after surgery run landscape (4:3): the suite is a group
-   photograph a portrait crop would cut, and the patient's photograph is
-   cropped close to her face, 4:3 already.
+   photograph a portrait crop would cut, and the patient at home is
+   framed on him.
    -------------------------------------------------------------------------- */
 
 .frame--doctor > img { object-position: 10% 50%; }
 .frame--wide { aspect-ratio: 4 / 3; }
 .frame--team > img { object-position: 50% 60%; }
+.frame--home > img { object-position: 55% 50%; }
 
 /* --------------------------------------------------------------------------
    When repair may be recommended — a slim band, the copy on the left and
