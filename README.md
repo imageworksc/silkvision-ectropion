@@ -29,9 +29,7 @@ call bar and every section pattern. Added for this page, at the end of
 - `.trio`, the three recovery paragraphs side by side under their discs,
 - `.compare--second`, the comparison with the plum column on ectropion.
 
-The hero photograph is the practice's own (`hero-team-1800.jpg`,
-`hero-team-3000.jpg` from 1920 wide and `hero-team-4375.jpg` from 3200
-wide): Silk Vision scrubs in the foreground, a surgeon in cap and mask.
+The hero is a plain deep-navy band, with no photograph.
 
 The evaluation keeps the entropion page's photograph, served at full size
 (1400px) from the practice's Cloudinary, cropped to show more of Dr. Silk.
@@ -90,7 +88,7 @@ conflicts.
 
 - [ ] Add the page to the menu: Procedures & Services → Eyelid Conditions →
       Ectropion Treatment, beside Entropion Treatment.
-- [ ] Upload the hero and section photos to Cloudinary (`dsjbq35es`) and swap the
+- [ ] Upload the section photos to Cloudinary (`dsjbq35es`) and swap the
       local `images/*` paths, including `og:image`.
 - [ ] Confirm the practice is happy to show the team photograph here.
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">` at go-live.
